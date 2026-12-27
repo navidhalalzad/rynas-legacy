@@ -16,13 +16,22 @@ The initial development and validation platform is:
 - ABI: armhf
 - Operating system: Debian GNU/Linux 13
 - Kernel: Linux 6.18.66
-- Available RAM: Approximately 227 MiB
+- Total OS-visible RAM: Approximately 227 MiB
+- Available RAM: Variable, depending on system workload
 
 These values describe the current reference environment and must be revalidated before performance testing.
+
 
 ## 3. In-Scope Features
 
 The following capabilities are included in the initial project scope.
+
+The inclusion of a feature in this document does not mean
+that the feature is already implemented.
+
+Implementation status must be tracked separately
+through project issues and test reports.
+
 
 ### 3.1 Core System Management
 
@@ -95,6 +104,63 @@ Destructive storage operations must remain disabled until their safety requireme
 - Background task monitoring
 - Notification system
 
+## 3.9 Operation Safety Classification
+
+All management operations must be classified according to
+their potential impact on the system and user data.
+
+### Read-only Operations
+
+Read-only operations retrieve information without modifying
+system configuration or persistent data.
+
+Examples include:
+
+- Disk information and SMART monitoring
+- RAID status monitoring
+- Filesystem and mount information
+- Network configuration inspection
+- CPU and memory monitoring
+- Service status inspection
+- System log inspection
+
+### Write Operations
+
+Write operations modify system state, configuration,
+services, storage, or user data.
+
+Examples include:
+
+- Creating or deleting users
+- Modifying network configuration
+- Changing Samba or NFS configuration
+- Starting, stopping, or restarting services
+- Mounting or unmounting filesystems
+- Modifying RAID configuration
+- Partitioning or formatting disks
+- Modifying filesystem permissions
+
+### Safety Requirements
+
+1. Read-only functionality must be implemented and validated
+   before enabling potentially destructive operations.
+2. Write operations must use validated and restricted execution paths.
+3. Privileged operations must require appropriate authorization.
+4. Destructive operations must require explicit user confirmation.
+5. Operations affecting storage must validate the target device.
+6. Operations must provide clear success or failure results.
+7. Critical configuration changes must support rollback
+   whenever technically possible.
+
+### Implementation Policy
+
+The initial development phase should prioritize read-only
+monitoring and inspection capabilities.
+
+Write operations must be introduced incrementally
+after their security, validation, and recovery requirements
+have been implemented and tested.
+
 ## 4. Resource Optimization Scope
 
 Resource optimization is a primary requirement.
@@ -112,6 +178,29 @@ The project will investigate and optimize:
 - Persistent storage writes
 
 All optimization results must be measured and documented.
+
+
+## 4.1 Performance Baseline
+
+All performance measurements must be compared against
+a documented baseline.
+
+Measurements must include:
+
+- Idle memory consumption
+- Peak memory consumption
+- CPU utilization
+- Process and thread counts
+- Application startup time
+- Binary size
+- Disk I/O activity
+
+Measurements must identify the hardware, software version,
+test conditions, and measurement tools.
+
+Performance improvements must be evaluated using
+comparable test conditions.
+
 
 ## 5. Out-of-Scope Features for Initial ARMv7 Release
 
