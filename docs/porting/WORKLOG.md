@@ -103,3 +103,92 @@ source foundation without these follow-up documentation commits.
 ### Next steps
 - Concrete follow-up work.
 ```
+
+## 2026-12-28 — Reproducible ARMv7 release build and device CLI smoke test
+
+### Build host
+
+- Host OS: Debian 13, x86_64.
+- Rust: 1.101.0; Cargo: 1.101.0.
+- Installed targets: `x86_64-unknown-linux-gnu`,
+  `armv7-unknown-linux-gnueabihf`.
+- Build host resources at validation time: 15 GiB RAM, 16 logical CPUs.
+- Work branch: `legacy/armv7-foundation`.
+- Documentation checkpoint before this run: `1b8fcb43`.
+
+### Reproduction command
+
+A separate target directory was used to avoid reusing the earlier
+`target/abi64-central` artifacts:
+
+```sh
+CARGO_BUILD_JOBS=4 \
+CARGO_TARGET_ARMV7_UNKNOWN_LINUX_GNUEABIHF_RUSTFLAGS='--cfg=libc_unstable_gnu_time_bits="64"' \
+CARGO_TARGET_DIR="$HOME/rynas-legacy/target/armv7-repro-20261228" \
+cargo build --release \
+  --target armv7-unknown-linux-gnueabihf \
+  -p rynasd
+```
+
+- Result: PASS.
+- Profile: release (optimized).
+- Reported build time: 29m 08s.
+- Output: `target/armv7-repro-20261228/armv7-unknown-linux-gnueabihf/release/rynasd`.
+- Binary size: 42 MiB.
+- Build ID: `f0692edd54322690148b9b5014a7a371c173a056`.
+
+The independently selected target directory produced the same ELF Build ID
+as the earlier successful ARMv7 release build. This is strong evidence of
+identical output for these two runs, but it is not yet a clean-room build
+from an empty Cargo registry/cache.
+
+### ELF inspection
+
+- Result: PASS.
+- ELF class: ELF32, little-endian.
+- Machine: ARM.
+- ABI: EABI5, hard-float.
+- Type: PIE executable (DYN).
+- Interpreter: `/lib/ld-linux-armhf.so.3`.
+- Dynamic dependencies: `libpam.so.0`, `libssl.so.3`,
+  `libcrypto.so.3`, `libzstd.so.1`, `libsqlite3.so.0`,
+  `libgcc_s.so.1`, `libm.so.6`, `libc.so.6`.
+
+### WD My Cloud Gen1 target environment
+
+Device information captured from the target:
+
+- Kernel: `6.18.66`, architecture: `armv7l`.
+- Debian userspace: Debian 13.
+- glibc: `2.41-12+deb13u6`.
+- OpenSSL: `3.5.10`.
+- CPU: 2 ARMv7 cores.
+- RAM: approximately 227 MiB.
+- Swap: approximately 488 MiB.
+
+The tested binary's dynamic dependencies resolved on the device; `ldd`
+reported no missing libraries. The test copy at `/tmp/rynasd-test`
+successfully returned `rynasd 0.9.111` for `--version` and printed
+its CLI help for `--help`.
+
+The current reproduction has the same ELF Build ID as that tested copy,
+which links the successful CLI smoke test to the reproduced artifact.
+
+### Scope and remaining work
+
+This milestone proves a reproducible release build in a separate target
+directory, correct ARMv7 hard-float ELF metadata, target library resolution,
+and basic CLI startup on the real device. It does not prove full daemon
+operation.
+
+Still open:
+
+- Capture SHA256 of the reproduced binary and retain it with release evidence.
+- Full `--dry-system` daemon startup, socket lifecycle and clean shutdown.
+- API/authentication and systemd integration.
+- Idle/peak RSS, CPU, startup time and memory-pressure measurements.
+- Safe file/storage workflow tests using disposable paths/data.
+- Native x86_64 regression tests and formatting check.
+- Clean-room build from a fresh checkout with documented dependency cache.
+- Packaging, install, upgrade and rollback validation.
+
