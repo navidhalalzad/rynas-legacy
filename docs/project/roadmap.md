@@ -30,7 +30,7 @@ ARMv5 support will be considered only after the ARMv7 implementation has reached
 
 ### Phase 0 - Project Foundation
 
-Status: In Progress
+Status: Complete
 
 Objectives:
 
@@ -58,7 +58,7 @@ Acceptance Criteria:
 
 ### Phase 1 - Reference System Inventory
 
-Status: Pending
+Status: In Progress
 
 Objectives:
 
@@ -108,7 +108,7 @@ Acceptance Criteria:
 
 ### Phase 2 - Full System Backup and Recovery Validation
 
-Status: Pending
+Status: In Progress — system backup checksums verified; restore validation and user-data protection remain open
 
 Priority: Critical
 
@@ -279,7 +279,7 @@ Acceptance Criteria:
 
 ### Phase 5 - Upstream Rynas Source Audit
 
-Status: Pending
+Status: In Progress — initial audit documented; exact upstream revision and build/dependency evidence remain open
 
 Objectives:
 
@@ -561,7 +561,7 @@ The authoritative project status is maintained in:
 
 ## 7. Current Project Status
 
-Current Phase: Phase 0 - Project Foundation
+Current Phase: Phase 1 - Reference System Inventory (with Phase 2 recovery validation in progress)
 
 Current Target: WD My Cloud Gen1
 
@@ -573,4 +573,4 @@ Development Language: Rust
 
 Next Objective:
 
-Complete project foundation documentation before beginning reference system inventory and full backup preparation.
+Close the reference inventory evidence gaps, attach the exact system-backup manifest and verification logs, and validate recovery on a separate target. Phase 5 source-audit research may proceed in parallel, but no Debian optimization or source adaptation is authorized until its prerequisites and gates are satisfied.
