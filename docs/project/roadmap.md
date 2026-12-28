@@ -178,7 +178,7 @@ No Debian optimization, package removal, filesystem modification, or Rynas insta
 
 ### Phase 3 - Debian Baseline and Resource Analysis
 
-Status: Pending
+Status: In Progress — initial resource snapshot and NTP validation captured; repeatable CPU/I/O/service measurements remain.
 
 Objectives:
 
@@ -561,7 +561,7 @@ The authoritative project status is maintained in:
 
 ## 7. Current Project Status
 
-Current Phase: Phase 3 - Debian Baseline and Resource Analysis (read-only preparation only)
+Current Phase: Phase 3 - Debian Baseline and Resource Analysis (in progress; initial snapshot captured)
 
 Current Target: WD My Cloud Gen1
 
@@ -577,4 +577,4 @@ Phase 2: offline system/boot/configuration backup captured and SHA256/zstd verif
 
 Next Objective:
 
-Capture a reproducible idle resource baseline and dependency/runtime inventory before any package removal, service changes, storage modification, or Rynas installation.
+Complete repeatable CPU, process/thread, disk I/O, enabled-service and timer measurements. Record the results in docs/phase3/debian-baseline-2026-12-28.md. Keep Phase 4 blocked until Phase 2 recovery requirements are explicitly resolved.
