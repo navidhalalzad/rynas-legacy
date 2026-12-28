@@ -67,13 +67,14 @@ The baseline status report records a successful check and release build for
 
 For each produced target binary:
 
-- [ ] Confirm ELF is 32-bit ARM.
-- [ ] Confirm EABI5 and hard-float ABI.
-- [ ] Confirm interpreter is appropriate for the target (for example,
-  `/lib/ld-linux-armhf.so.3` where applicable).
-- [ ] Inspect dynamic dependencies with the target-aware `readelf` tools.
-- [ ] Confirm required GLIBC symbol versions exist on the target.
-- [ ] Record binary size and SHA256.
+- [x] Confirm ELF is 32-bit ARM.
+- [x] Confirm EABI5 and hard-float ABI.
+- [x] Confirm interpreter is appropriate for the target:
+  `/lib/ld-linux-armhf.so.3`.
+- [x] Inspect dynamic dependencies with target-aware `readelf` tools.
+- [ ] Confirm required GLIBC symbol versions exist on the target (not yet
+  recorded for this reproduction).
+- [x] Record binary size (42 MiB) and ELF Build ID; SHA256 still pending.
 
 Useful commands:
 
@@ -91,10 +92,10 @@ Adjust the binary path to the actual Cargo target directory in use.
 
 On the target ARMv7 device:
 
-- [ ] Record CPU architecture, kernel, userspace, libc and available RAM.
-- [ ] Verify dynamic loader and shared libraries.
-- [ ] Run `rynasd --version`.
-- [ ] Run `rynasd --help`.
+- [x] Record CPU architecture, kernel, userspace, libc and available RAM.
+- [x] Verify dynamic loader and shared libraries; no missing libraries.
+- [x] Run `rynasd --version`.
+- [x] Run `rynasd --help`.
 - [ ] Start the daemon in a controlled test environment.
 - [ ] Verify logs, socket creation, permissions and clean shutdown.
 - [ ] Verify systemd unit behavior only after manual execution is stable.
