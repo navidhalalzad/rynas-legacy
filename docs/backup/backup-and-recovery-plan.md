@@ -1,7 +1,7 @@
 
 # Backup and Recovery Plan
 
-**Status:** Proposed
+**Status:** In Progress — system-recovery backup checksums verified; independent restore validation pending
 **Reference Platform:** WD My Cloud Gen1
 **Operating System:** Debian 13
 **Architecture:** ARMv7 / armhf
@@ -13,6 +13,9 @@ This document defines the backup, verification, and recovery strategy for Rynas 
 A verified recovery path must exist before any system optimization, package removal, or application deployment.
 
 ## 2. Backup Scope
+
+The project tracks two distinct protection scopes: (1) system/boot recovery material and (2) existing user data. A verified system backup does not imply user-data backup coverage. The reference HDD data partition `sda4` was intentionally excluded from the current system-recovery backup and must remain untouched. Any future user-data backup is a separate work item with its own source, destination, verification and restore test.
+
 
 The backup process must cover the following areas.
 
@@ -158,14 +161,18 @@ The backup phase is complete only when:
 
 ## 10. Current Status
 
-Disk inventory: Pending
-Backup destination: Pending
-System backup: Pending
-User data verification: Pending
-Checksum verification: Pending
-Recovery validation: Pending
+- Disk inventory: Initial inventory exists; consolidated evidence review remains in progress.
+- Backup destination: Separate network destination reported as `//192.168.90.1/RynasBackup`.
+- System backup: Completed; 29 files, including 9 compressed archives, approximately 378 MB reported.
+- User data verification: Not included in this system backup; `sda4` intentionally excluded and must be preserved.
+- Checksum verification: 29 of 29 SHA256 checks reported successful.
+- Barebox/SPI and bootloader environment backup: Pending.
+- Independent restore validation: Pending.
+- Successful boot from a restored replacement/test target: Pending.
+
+The detailed result and limitations are recorded in [`reference-nas-backup-report.md`](reference-nas-backup-report.md).
 
 ---
 
-**Status:** Proposed
+**Status:** In Progress
 **Modification Authorization:** Not Granted
