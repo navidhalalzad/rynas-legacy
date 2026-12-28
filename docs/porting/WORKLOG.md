@@ -150,6 +150,8 @@ from an empty Cargo registry/cache.
 - ABI: EABI5, hard-float.
 - Type: PIE executable (DYN).
 - Interpreter: `/lib/ld-linux-armhf.so.3`.
+- Required GLIBC symbol versions: up to `GLIBC_2.39` (recorded for the
+  earlier binary with the identical ELF Build ID); target glibc is 2.41.
 - Dynamic dependencies: `libpam.so.0`, `libssl.so.3`,
   `libcrypto.so.3`, `libzstd.so.1`, `libsqlite3.so.0`,
   `libgcc_s.so.1`, `libm.so.6`, `libc.so.6`.
