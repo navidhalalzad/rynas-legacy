@@ -11,7 +11,7 @@
 
 Rynas Legacy is adapting the upstream Rynas NAS management system for older, resource-constrained NAS hardware. The first target is the WD My Cloud Gen1, using ARMv7/armhf and Debian 13. ARMv5 is a later target and is not part of the current validation gate.
 
-The reference NAS was most recently reported as booted into Debian GNU/Linux 13.8, with the main services active. This is a reported operational state, not a fresh live check performed while writing this document.
+The uploaded inventory capture reports Debian GNU/Linux 13.8, kernel 6.18.66, ARMv7/armhf, two CPU cores and active core NAS services. Its device-reported collection timestamp is 2026-04-14, which conflicts with December 2026 kernel build and timer metadata; confirm the capture's chronology and current live state before relying on time-sensitive conclusions.
 
 The project has completed substantial foundation and preparation work. The next controlled work is to finish the reference-system inventory, formalize the verified system-recovery backup, and continue the upstream source/dependency audit before attempting an ARMv7 build.
 
@@ -37,7 +37,7 @@ Device node names such as `/dev/sda` and `/dev/sdb` are session-dependent. Alway
 | Workstream | Status | Notes |
 |---|---|---|
 | Phase 0 — Project foundation | Complete | Vision, scope, roadmap, architecture and decision records exist. |
-| Phase 1 — Reference-system inventory | In progress | Hardware and OS baseline are known; consolidated package, service, network, boot and storage inventory still needs review and evidence links. |
+| Phase 1 — Reference-system inventory | In progress — substantial evidence captured | Uploaded outputs now document CPU/OS, memory, packages, services, network, one physical disk, GPT partitions, md0 and mount state. Clock inconsistency, read-write data mount, SPI/Barebox, device tree and other evidence gaps remain. |
 | Phase 2 — System backup and recovery | System backup verified; recovery validation pending | 29 files, 9 compressed archives, approximately 378 MB; 29/29 SHA256 checks passed. This is not a full-disk or user-data backup. |
 | Phase 3 — Debian baseline measurements | Pending | Collect reproducible idle and workload measurements on the reference NAS. |
 | Phase 4 — Debian minimalization | Not authorized | Do not remove packages, disable services or optimize until the recovery gate is explicitly approved. |
@@ -76,24 +76,39 @@ The exact archive/file list and checksum manifest should be retained with the ba
 7. Mark every result as **planned**, **observed**, **verified**, or **not tested**. Never promote an assumption to a verified result.
 8. Keep upstream Rynas identifiable; make compatibility changes traceable and reversible.
 
-## 6. Immediate work queue
+## 6. Latest inventory findings (2026-12-28)
+
+- CPU/OS: LS1024A, ARMv7 Cortex-A9-class CPU, 2 cores, armhf, Debian 13.8, kernel 6.18.66.
+- Memory: 227 MiB RAM; approximately 489 MiB swap; 8 KiB swap used in the snapshot.
+- Storage: one WDC WD20EFRX 2 TB physical disk was detected.
+- Root: ext4 on `/dev/md0`, RAID1 assembled from `sda1` and `sda2` on the same physical disk; kernel warns that disk-failure protection is compromised.
+- User data: `/dev/sda4` mounted at `/srv/data` as ext4 `rw,noatime` in the supplied capture. This must be reconciled with any read-only preservation assumption.
+- Flash: `/proc/mtd` exposes one 512 KiB `spi0.0` MTD device; contents and Barebox environment have not been backed up or validated.
+- Network: `eth0` reports `192.168.50.20/24`, gateway/DNS `192.168.50.1`; SSH and SMB listeners are active.
+- Time: device date output reports April 14, 2026 while kernel build and timer metadata include December 2026; investigate before trusting log chronology.
+
+Detailed evidence and limitations: `docs/phase1/reference-system-inventory-report.md`.
+
+## 7. Immediate work queue
 
 ### P0 — Documentation and evidence
 
 - [x] Record the current project status and phase position.
 - [x] Separate system-recovery backup from user-data backup in the documentation.
 - [ ] Add the exact 29-file backup manifest and SHA256 manifest location.
-- [ ] Record the source disk model, serial, partition table and stable identifiers from the actual inventory report.
+- [x] Record source disk model, serial, WWN, GPT GUID, partition UUIDs and stable identifiers from uploaded inventory evidence.
 - [ ] Link the existing Debian, package, kernel, network, service and storage reports from the reference inventory.
-- [ ] Record Barebox/SPI backup feasibility as an explicit open item.
+- [x] Record Barebox/SPI backup feasibility as an explicit open item; `mtd0` is 512 KiB and remains un-read.
 
 ### P1 — Reference NAS validation
 
 - [ ] Confirm the NAS still boots Debian 13.8.
-- [ ] Capture fresh `uname -a`, `cat /etc/os-release`, `dpkg --print-architecture`, memory and CPU reports.
-- [ ] Capture `lsblk -o NAME,PATH,MODEL,SERIAL,SIZE,TYPE,FSTYPE,UUID,PARTUUID,MOUNTPOINTS`, `blkid`, `cat /proc/mdstat` and filesystem/mount details.
-- [ ] Capture installed package inventory and enabled/running systemd units.
-- [ ] Capture interface addresses, routes, DNS, SSH reachability and recovery access.
+- [x] Capture `uname -a`, `cat /etc/os-release`, `dpkg --print-architecture`, memory and CPU reports in the supplied evidence.
+- [ ] Confirm capture chronology and collect a fresh current-state snapshot.
+- [x] Capture disk, partition, UUID, RAID and mount evidence.
+- [ ] Resolve the discrepancy that `/dev/sda4` is mounted read-write in the supplied capture.
+- [x] Capture installed package inventory and enabled/running systemd units.
+- [x] Capture interface addresses, routes, DNS and SSH/SMB listeners.
 - [ ] Verify user-data partition `sda4` remains present and unchanged; use read-only inspection only.
 
 ### P2 — Upstream audit and build feasibility
@@ -106,7 +121,7 @@ The exact archive/file list and checksum manifest should be retained with the ba
 - [ ] Build unmodified upstream first; retain logs and artifacts.
 - [ ] Only after a successful build, test runtime dependencies and memory/CPU consumption on the NAS.
 
-## 7. Gates and next milestone
+## 8. Gates and next milestone
 
 **Current milestone:** Close the evidence gaps in Phase 1 and Phase 2, then complete the first reproducible upstream build-feasibility assessment.
 
@@ -114,4 +129,4 @@ The exact archive/file list and checksum manifest should be retained with the ba
 
 **Phase 6 gate:** Do not start adaptation patches until the exact upstream revision and unmodified build result are recorded. An ARMv7 build failure must be captured with logs and classified before changing source code.
 
-**Next review:** After fresh NAS inventory evidence and the exact backup manifest are attached to the repository.
+**Next review:** After confirming the device clock and `/srv/data` mount state, collecting remaining boot/device-tree evidence, and attaching the exact backup manifest.
