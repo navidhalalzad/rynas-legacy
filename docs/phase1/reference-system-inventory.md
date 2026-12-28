@@ -4,7 +4,7 @@
 **Phase:** 1 — Reference system inventory  
 **Reference device:** Western Digital My Cloud Gen 1 (single-bay, 2013)  
 **Inventory source:** `rynas-phase1-inventory.txt`, captured from the running NAS  
-**Status:** Baseline captured; a few non-blocking details remain to be confirmed.
+**Status:** Baseline captured; full SMART detail and flash inventory remain.
 
 ## Hardware and operating system
 
@@ -53,7 +53,7 @@ The device uses Barebox as its bootloader. Barebox itself resides in device flas
 
 - `fdisk` was not installed, so the inventory command could not produce its partition-table report. The GPT and partition layout were separately captured in the offline backup.
 - The supplied report contains only the SMART overall-health result, not the complete SMART attribute/error log.
-- The report timestamp is `2026-04-14T11:42:21Z`, which conflicts with the surrounding project session dates in December 2026. Treat that timestamp as an unreliable device clock until time synchronization is checked.
+- Clock synchronization was confirmed on 2026-12-28 after reconnecting to the normal network. Chrony selected hodor.bsdbg.net, reported Stratum 2 and Leap status Normal; system time was 2026-12-28T06:11:07+00:00. timedatectl could not connect to the system scope bus; Chrony was used to verify synchronization.
 - The inventory records current state, not a complete historical list of every installed package/configuration change.
 
 ## Phase 1 checklist
@@ -67,7 +67,8 @@ The device uses Barebox as its bootloader. Barebox itself resides in device flas
 - [x] Confirm SMART overall health.
 - [x] Confirm SSH management access.
 - [ ] Attach/verify the full bootloader and flash inventory (Barebox flash remains outside disk image).
-- [ ] Capture full SMART report and confirm system clock.
+- [ ] Capture full SMART report and attribute/error log.
+- [x] Confirm system clock synchronization over the normal network.
 - [ ] Reconcile the GPT layout report with this inventory.
 
 **Assessment:** The reference system is sufficiently characterized to proceed with read-only baseline analysis. Do not remove packages, alter partitions, change RAID, or modify boot flash based solely on this inventory.
