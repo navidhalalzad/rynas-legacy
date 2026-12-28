@@ -14,7 +14,7 @@ The reference WD My Cloud Gen1 is running Debian GNU/Linux 13.8 (trixie), kernel
 
 The storage report shows one physical 2 TB WDC WD20EFRX disk. The root filesystem is an ext4 filesystem on `/dev/md0`, assembled as RAID1 from `/dev/sda1` and `/dev/sda2`. Both members are partitions on the same physical disk. The kernel explicitly warns that this arrangement does not provide true single-disk failure protection.
 
-The user-data partition `/dev/sda4` (UUID `a65188c9-572e-433e-b5c0-7e66c5cdd59c`) is mounted at `/srv/data` as ext4 **read-write** in this capture. This conflicts with any assumption that the data volume is currently read-only. No change was made; this discrepancy must be resolved before further storage work.
+The user-data partition `/dev/sda4` (UUID `a65188c9-572e-433e-b5c0-7e66c5cdd59c`) is mounted at `/srv/data` as ext4 **read-write** in this capture. The supplied `/etc/fstab` contains `/dev/sda4 /srv/data auto defaults,noatime 0 2`; `defaults` includes read-write mounting. Therefore the observed `rw` state is consistent with automatic mounting during boot and does not prove that the maintainer manually remounted it. The maintainer recalls that this may have been the intended setup when the disk was reinstalled. Confirm the current intent/state before future storage operations; no change was made.
 
 ## 2. Hardware and OS
 
@@ -93,7 +93,7 @@ md0 : active raid1 sda2[1] sda1[0]
 
 **Interpretation:** `[2/2] [UU]` means both configured members are present; it does not mean there are two independent physical disks. This layout does not provide protection against failure of the single physical HDD.
 
-The `/dev/sda4` ext4 filesystem is mounted at `/srv/data` with options `rw,noatime`. This is a critical observed fact. Do not perform writes, repair, remounting or other storage changes as part of this documentation task.
+The `/dev/sda4` ext4 filesystem is mounted at `/srv/data` with options `rw,noatime`, consistent with the supplied `/etc/fstab` entry using `defaults,noatime`. This is an observed boot configuration/state, not evidence of a manual remount. Do not perform writes, repair, remounting or other storage changes as part of this documentation task.
 
 ## 6. Boot and flash observations
 
@@ -145,9 +145,9 @@ This indicates inconsistent time information across the device, kernel build met
 
 The root RAID1 consists of `sda1` and `sda2`, both on the same HDD. The kernel explicitly warns about this. The NAS has only one detected physical SATA disk in this capture. A second independent physical disk is not shown.
 
-### 9.3 User data mounted read-write — critical preservation check
+### 9.3 User data mounted read-write — configuration to confirm
 
-The data filesystem `/dev/sda4` is mounted `rw` at `/srv/data`. This differs from a read-only-preservation assumption. Before any future operation, establish whether this is the intended current state and whether a separate verified user-data backup exists. Do not attempt to change the mount state as part of this report.
+The data filesystem `/dev/sda4` is mounted `rw` at `/srv/data`, and `/etc/fstab` specifies `defaults,noatime` for this mount. The maintainer recalls that this may have been intentionally set when the disk was reinstalled, so automatic read-write mounting at boot is the likely explanation. This is not, by itself, evidence of an accidental manual change. Confirm that read-write operation is intended and that a separate verified user-data backup exists before future storage work. No mount change was made.
 
 ### 9.4 Other warnings
 
@@ -171,7 +171,7 @@ These messages need classification; none alone is a reason to make a change with
 | Physical disk model, serial and WWN | Observed |
 | Partition sizes, UUIDs and PARTUUIDs | Observed |
 | RAID status and membership | Observed; same-disk risk identified |
-| Filesystem and mount state | Observed; user data is read-write |
+| Filesystem and mount state | Observed; `/srv/data` read-write is consistent with fstab defaults; intent recalled, confirmation pending |
 | Running/enabled services and timers | Observed |
 | Installed package list | Observed |
 | Network and SSH listeners | Observed |
@@ -186,7 +186,7 @@ These messages need classification; none alone is a reason to make a change with
 ## 11. Safe next steps
 
 1. Preserve the uploaded raw output files and record their hashes in the evidence package.
-2. Confirm whether the supplied capture represents the currently running NAS state; in particular, confirm the date/time and `/srv/data` mount state.
+2. Confirm whether the supplied capture represents the currently running NAS state; in particular, confirm the date/time and whether automatic read-write mounting of `/srv/data` is intended.
 3. Review the existing system-backup manifest against the disk model, serial, GPT GUID, partition UUIDs and partition map recorded here.
 4. Confirm the user-data protection strategy separately. Do not rely on the system backup report as coverage for `sda4`.
 5. Investigate the clock discrepancy using read-only inspection first.
