@@ -72,8 +72,8 @@ For each produced target binary:
 - [x] Confirm interpreter is appropriate for the target:
   `/lib/ld-linux-armhf.so.3`.
 - [x] Inspect dynamic dependencies with target-aware `readelf` tools.
-- [ ] Confirm required GLIBC symbol versions exist on the target (not yet
-  recorded for this reproduction).
+- [x] Confirm required GLIBC symbol versions exist on the target: maximum
+  recorded requirement `GLIBC_2.39`; target provides glibc `2.41`.
 - [x] Record binary size (42 MiB) and ELF Build ID; SHA256 still pending.
 
 Useful commands:
