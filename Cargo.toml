@@ -201,3 +201,11 @@ opt-level = 3
 opt-level = 3
 [profile.dev.package.salsa20]
 opt-level = 3
+
+
+# ARMv7 Debian time64 compatibility patches.
+# Keep these patches in the repository, not in Cargo registry cache.
+[patch.crates-io]
+socket2 = { path = "vendor/armv7-compat/socket2" }
+nix = { path = "vendor/armv7-compat/nix" }
+filetime = { path = "vendor/armv7-compat/filetime" }

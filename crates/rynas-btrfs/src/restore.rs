@@ -177,16 +177,12 @@ fn copy_meta(src: &File, dst: &File, meta: &std::fs::Metadata, own: Owner) {
     unsafe {
         libc::fchmod(fd, copy_mode(meta.mode(), own) as libc::mode_t);
     }
-    let times = [
-        libc::timespec {
-            tv_sec: meta.atime() as libc::time_t,
-            tv_nsec: meta.atime_nsec() as _,
-        },
-        libc::timespec {
-            tv_sec: meta.mtime() as libc::time_t,
-            tv_nsec: meta.mtime_nsec() as _,
-        },
-    ];
+    let mut times: [libc::timespec; 2] =
+        unsafe { std::mem::zeroed() };
+    times[0].tv_sec = meta.atime() as libc::time_t;
+    times[0].tv_nsec = meta.atime_nsec() as _;
+    times[1].tv_sec = meta.mtime() as libc::time_t;
+    times[1].tv_nsec = meta.mtime_nsec() as _;
     // SAFETY: valid descriptor and array of two timespecs
     unsafe {
         libc::futimens(fd, times.as_ptr());

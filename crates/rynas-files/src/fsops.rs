@@ -762,7 +762,7 @@ pub fn space(path: &Path) -> Option<(u64, u64)> {
     if unsafe { libc::statvfs(c.as_ptr(), &mut st) } != 0 {
         return None;
     }
-    Some((st.f_bavail * st.f_frsize, st.f_blocks * st.f_frsize))
+    Some((st.f_bavail * st.f_frsize as u64, st.f_blocks * st.f_frsize as u64))
 }
 
 /// The rynas error code of an I/O error (`error_codes`), for the API and for the error

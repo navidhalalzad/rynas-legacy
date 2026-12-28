@@ -57,7 +57,7 @@ pub struct Ruleset {
 pub fn abi() -> Option<i64> {
     // SAFETY: the version query takes no attributes
     let v = unsafe { libc::syscall(libc::SYS_landlock_create_ruleset, std::ptr::null::<RulesetAttr>(), 0usize, CREATE_RULESET_VERSION) };
-    (v > 0).then_some(v)
+    (v > 0).then_some(v as i64)
 }
 
 /// Lowest Landlock ABI under which a worker gets the powers to write over owners (an

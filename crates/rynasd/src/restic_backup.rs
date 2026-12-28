@@ -3297,8 +3297,14 @@ fn copy_xattrs(from: &std::fs::File, to: &std::fs::File) {
 fn folder_meta(s: &std::fs::File, d: &std::fs::File, sm: &nix::sys::stat::FileStat) {
     owner_mode_of(d, sm);
     copy_xattrs(s, d);
-    let ts = |sec: i64, nsec: i64| nix::sys::time::TimeSpec::new(sec, nsec);
-    let _ = nix::sys::stat::futimens(d, &ts(sm.st_atime, sm.st_atime_nsec), &ts(sm.st_mtime, sm.st_mtime_nsec));
+    let ts = |sec: i64, nsec: i64| {
+        nix::sys::time::TimeSpec::new(sec, nsec as _)
+    };
+    let _ = nix::sys::stat::futimens(
+        d,
+        &ts(sm.st_atime, sm.st_atime_nsec as i64),
+        &ts(sm.st_mtime, sm.st_mtime_nsec as i64),
+    );
 }
 
 /// Moves the restored tree `src` onto `dst`, both below `root`: files replace files (rename,

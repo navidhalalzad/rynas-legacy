@@ -550,7 +550,12 @@ impl UploadStore for LocalUpload {
 
     fn set_mtime(&self, mtime: i64) {
         let Ok(path) = std::ffi::CString::new(self.part.as_os_str().as_encoded_bytes()) else { return };
-        let times = [libc::timespec { tv_sec: 0, tv_nsec: libc::UTIME_OMIT }, libc::timespec { tv_sec: mtime as _, tv_nsec: 0 }];
+        let mut times: [libc::timespec; 2] =
+            unsafe { std::mem::zeroed() };
+        times[0].tv_sec = 0;
+        times[0].tv_nsec = libc::UTIME_OMIT as _;
+        times[1].tv_sec = mtime as _;
+        times[1].tv_nsec = 0;
         // SAFETY: a valid C string and two timespecs
         unsafe { libc::utimensat(libc::AT_FDCWD, path.as_ptr(), times.as_ptr(), libc::AT_SYMLINK_NOFOLLOW) };
     }
