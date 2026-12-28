@@ -58,7 +58,7 @@ Acceptance Criteria:
 
 ### Phase 1 - Reference System Inventory
 
-Status: Pending
+Status: Substantially Complete — inventory documented; minor clock/SMART/flash details remain
 
 Objectives:
 
@@ -108,7 +108,7 @@ Acceptance Criteria:
 
 ### Phase 2 - Full System Backup and Recovery Validation
 
-Status: Pending
+Status: Backup integrity verified; independent copy and restore rehearsal pending
 
 Priority: Critical
 
@@ -561,16 +561,20 @@ The authoritative project status is maintained in:
 
 ## 7. Current Project Status
 
-Current Phase: Phase 0 - Project Foundation
+Current Phase: Phase 3 - Debian Baseline and Resource Analysis (read-only preparation only)
 
 Current Target: WD My Cloud Gen1
 
 Target Architecture: ARMv7 / armhf
 
-Operating System: Debian GNU/Linux 13
+Operating System: Debian GNU/Linux 13 (trixie)
 
 Development Language: Rust
 
+Phase 1: inventory captured in docs/phase1/reference-system-inventory.md. Minor gaps are listed there.
+
+Phase 2: offline system/boot/configuration backup captured and SHA256/zstd verified. Partition 4 (data) and Barebox flash are explicitly excluded; restore rehearsal and second independent copy remain pending. See docs/backup/execution-report-2026-12.md.
+
 Next Objective:
 
-Complete project foundation documentation before beginning reference system inventory and full backup preparation.
+Capture a reproducible idle resource baseline and dependency/runtime inventory before any package removal, service changes, storage modification, or Rynas installation.
