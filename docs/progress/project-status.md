@@ -37,7 +37,7 @@ Device node names such as `/dev/sda` and `/dev/sdb` are session-dependent. Alway
 | Workstream | Status | Notes |
 |---|---|---|
 | Phase 0 — Project foundation | Complete | Vision, scope, roadmap, architecture and decision records exist. |
-| Phase 1 — Reference-system inventory | In progress — substantial evidence captured | Uploaded outputs now document CPU/OS, memory, packages, services, network, one physical disk, GPT partitions, md0 and mount state. Clock inconsistency, read-write data mount, SPI/Barebox, device tree and other evidence gaps remain. |
+| Phase 1 — Reference-system inventory | In progress — substantial evidence captured | Uploaded outputs now document CPU/OS, memory, packages, services, network, one physical disk, GPT partitions, md0 and mount state. Clock inconsistency, confirmation of intended automatic data-volume mount policy, SPI/Barebox, device tree and other evidence gaps remain. |
 | Phase 2 — System backup and recovery | System backup verified; recovery validation pending | 29 files, 9 compressed archives, approximately 378 MB; 29/29 SHA256 checks passed. This is not a full-disk or user-data backup. |
 | Phase 3 — Debian baseline measurements | Pending | Collect reproducible idle and workload measurements on the reference NAS. |
 | Phase 4 — Debian minimalization | Not authorized | Do not remove packages, disable services or optimize until the recovery gate is explicitly approved. |
@@ -82,7 +82,7 @@ The exact archive/file list and checksum manifest should be retained with the ba
 - Memory: 227 MiB RAM; approximately 489 MiB swap; 8 KiB swap used in the snapshot.
 - Storage: one WDC WD20EFRX 2 TB physical disk was detected.
 - Root: ext4 on `/dev/md0`, RAID1 assembled from `sda1` and `sda2` on the same physical disk; kernel warns that disk-failure protection is compromised.
-- User data: `/dev/sda4` mounted at `/srv/data` as ext4 `rw,noatime` in the supplied capture. This must be reconciled with any read-only preservation assumption.
+- User data: `/dev/sda4` mounted at `/srv/data` as ext4 `rw,noatime` in the supplied capture. The supplied fstab uses `defaults,noatime`, so automatic read-write mounting at boot is expected; maintainer recalls this may have been intentional when reinstalling the disk. Confirm policy and backup coverage; this is not evidence of a manual remount.
 - Flash: `/proc/mtd` exposes one 512 KiB `spi0.0` MTD device; contents and Barebox environment have not been backed up or validated.
 - Network: `eth0` reports `192.168.50.20/24`, gateway/DNS `192.168.50.1`; SSH and SMB listeners are active.
 - Time: device date output reports April 14, 2026 while kernel build and timer metadata include December 2026; investigate before trusting log chronology.
@@ -106,7 +106,7 @@ Detailed evidence and limitations: `docs/phase1/reference-system-inventory-repor
 - [x] Capture `uname -a`, `cat /etc/os-release`, `dpkg --print-architecture`, memory and CPU reports in the supplied evidence.
 - [ ] Confirm capture chronology and collect a fresh current-state snapshot.
 - [x] Capture disk, partition, UUID, RAID and mount evidence.
-- [ ] Resolve the discrepancy that `/dev/sda4` is mounted read-write in the supplied capture.
+- [ ] Confirm that automatic read-write mounting of `/dev/sda4` at `/srv/data` via the existing fstab `defaults,noatime` entry is intentional.
 - [x] Capture installed package inventory and enabled/running systemd units.
 - [x] Capture interface addresses, routes, DNS and SSH/SMB listeners.
 - [ ] Verify user-data partition `sda4` remains present and unchanged; use read-only inspection only.
@@ -129,4 +129,4 @@ Detailed evidence and limitations: `docs/phase1/reference-system-inventory-repor
 
 **Phase 6 gate:** Do not start adaptation patches until the exact upstream revision and unmodified build result are recorded. An ARMv7 build failure must be captured with logs and classified before changing source code.
 
-**Next review:** After confirming the device clock and `/srv/data` mount state, collecting remaining boot/device-tree evidence, and attaching the exact backup manifest.
+**Next review:** After confirming the device clock and intended `/srv/data` automatic mount policy, collecting remaining boot/device-tree evidence, and attaching the exact backup manifest.
