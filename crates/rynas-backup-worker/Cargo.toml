@@ -14,6 +14,11 @@ rust-version = "1.91"
 # Build and test it with `--manifest-path crates/rynas-backup-worker/Cargo.toml`.
 [workspace]
 
+[patch.crates-io]
+nix = { path = "../../vendor/armv7-compat/nix" }
+socket2 = { path = "../../vendor/armv7-compat/socket2" }
+filetime = { path = "../../vendor/armv7-compat/filetime" }
+
 [[bin]]
 name = "rynas-backup-worker"
 path = "src/main.rs"
