@@ -51,7 +51,7 @@ Before distributing images or deploying this firmware on a company network:
 4. Review the initial root credential and first-boot access path.
 5. Test the final provisioning flow on a disposable device or image.
 
-**Disposition:** Keep the fork. Do not merge the SSH patch into upstream on the user's behalf; upstream review and a fresh-image validation remain outstanding.
+**Disposition:** Keep the fork. Do not merge the SSH patch into upstream on the user's behalf; upstream review and a fresh-image validation remain outstanding. A separate Draft remediation PR has been prepared to remove the shared default credentials: https://github.com/navidhalalzad/wdmycloud-gen1-debian/pull/1. The firmware repository has Issues disabled, so the security blocker could not be recorded as a GitHub issue; it is tracked in that Draft PR and this audit.
 
 ## Repository 3: Rynas Legacy
 
