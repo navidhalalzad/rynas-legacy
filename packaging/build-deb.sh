@@ -111,14 +111,14 @@ if [ "$ARMHF" = 1 ]; then
     # $auto dependencies need the target architecture's shlibs/symbols metadata.
     if ! dpkg --print-foreign-architectures | grep -qx armhf; then
         echo "armhf is not registered. Run:" >&2
-        echo "su -c 'dpkg --add-architecture armhf && apt-get update && apt-get install -y libc6:armhf libgcc-s1:armhf libpam0g:armhf libssl3:armhf libzstd1:armhf libsqlite3-0:armhf'" >&2
+        echo "su -c 'dpkg --add-architecture armhf && apt-get update && apt-get install -y libc6:armhf libgcc-s1:armhf libpam0g:armhf libssl3t64:armhf libzstd1:armhf libsqlite3-0:armhf'" >&2
         exit 1
     fi
-    for p in libc6 libgcc-s1 libpam0g libssl3 libzstd1 libsqlite3-0; do
+    for p in libc6 libgcc-s1 libpam0g libssl3t64 libzstd1 libsqlite3-0; do
         status=$(dpkg-query -W -f='${db:Status-Status}' "$p:armhf" 2>/dev/null || true)
         [ "$status" = installed ] || {
             echo "Missing $p:armhf; run:" >&2
-            echo "su -c 'apt-get install -y libc6:armhf libgcc-s1:armhf libpam0g:armhf libssl3:armhf libzstd1:armhf libsqlite3-0:armhf'" >&2
+            echo "su -c 'apt-get install -y libc6:armhf libgcc-s1:armhf libpam0g:armhf libssl3t64:armhf libzstd1:armhf libsqlite3-0:armhf'" >&2
             exit 1
         }
     done
@@ -231,7 +231,7 @@ VERSION=$(sed -n 's/^version = "\(.*\)"$/\1/p' Cargo.toml | head -1)
 plugin_deb() {
     local pkg=$1 deb deb_version fix
     cargo deb -p "$pkg" "${CARGO_DEB_TARGET_ARGS[@]}" --no-build --no-strip -o "$DEB_OUT/"
-    deb=$(find "$DEB_OUT" -maxdepth 1 -type f -name "${pkg}_*_${DEB_ARCH}.deb" -printf '%T@ %p\\n' | sort -nr | head -1 | cut -d' ' -f2-)
+    deb=$(find "$DEB_OUT" -maxdepth 1 -type f -name "${pkg}_*_${DEB_ARCH}.deb" -printf '%T@ %p\n' | sort -nr | head -1 | cut -d' ' -f2-)
     [ -n "$deb" ] && [ -f "$deb" ] || { echo "$pkg: expected ${DEB_ARCH} package was not produced" >&2; exit 1; }
     deb_version=$(dpkg-deb -f "$deb" Version)
     fix="$ROOT/target/deb-$pkg-fix"
@@ -286,4 +286,4 @@ if [ "$ARMHF" = 1 ]; then
 fi
 
 echo "===== PACKAGES ====="
-find "$DEB_OUT" -maxdepth 1 -type f -name '*.deb' -printf '%f %s bytes\\n' | sort
+find "$DEB_OUT" -maxdepth 1 -type f -name '*.deb' -printf '%f %s bytes\n' | sort
