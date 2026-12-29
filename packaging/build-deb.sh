@@ -1,15 +1,12 @@
 #!/usr/bin/env bash
-# Build the rynas Debian package (amd64, Debian 13 trixie).
+# Build rynas Debian packages for amd64 (native) or armhf (prebuilt ARMv7 artifacts).
 #
-#   packaging/build-deb.sh [--build-ui] [--no-docker]
+#   packaging/build-deb.sh [--build-ui] [--no-docker] [--armhf]
 #
-# Steps: (optionally) build the web UI with trunk on the host, then inside a Debian 13
-# container: cargo build --release of rynasd, rynas-web, rynas-files-worker and rynas-backup-worker for x86-64-v2, stage the UI with
-# precompressed .br/.gz siblings, generate the DEP-5 copyright file, run cargo deb.
-# Output: target/debian/rynas_<version>-1_amd64.deb and the optional Photos plugin,
-# target/debian/rynas-photos_<version>-1_amd64.deb (D-PH-PKG) and Surveillance plugin,
-# target/debian/rynas-surveillance_<version>-1_amd64.deb (D-SV-PKG), which depend on rynas of
-# the same version.
+# --armhf NEVER builds Rust binaries. It packages only the already-validated ARMv7
+# artifacts in RYNAS_ARMHF_TARGET_DIR, and verifies architecture and exact binary contents.
+# The default amd64 path retains its Debian 13 container build.
+# Outputs: target/debian/*.deb (amd64) or target/debian-armhf/*.deb (armhf).
 #
 # The container build matters: the host may have a newer glibc than trixie, and
 # dpkg-shlibdeps (for the $auto dependencies) exists only on Debian.
@@ -25,15 +22,28 @@ CARGO_DEB_VERSION=${CARGO_DEB_VERSION:-3.8.0}
 BUILD_UI=0
 DOCKER=1
 INSIDE=0
+ARMHF=0
 for a in "$@"; do
     case "$a" in
         --build-ui) BUILD_UI=1 ;;
         --no-docker) DOCKER=0 ;;
         --inside) DOCKER=0; INSIDE=1 ;;
-        -h|--help) sed -n '2,15p' "$0"; exit 0 ;;
+        --armhf) ARMHF=1; DOCKER=0 ;;
+        -h|--help) sed -n '2,18p' "$0"; exit 0 ;;
         *) echo "unknown option: $a" >&2; exit 2 ;;
     esac
 done
+
+TARGET_TRIPLE=""
+DEB_ARCH=amd64
+DEB_OUT="$ROOT/target/debian"
+CARGO_DEB_TARGET_ARGS=()
+if [ "$ARMHF" = 1 ]; then
+    TARGET_TRIPLE=armv7-unknown-linux-gnueabihf
+    DEB_ARCH=armhf
+    DEB_OUT="$ROOT/target/debian-armhf"
+    CARGO_DEB_TARGET_ARGS=(--target "$TARGET_TRIPLE")
+fi
 
 UI_DIST=crates/rynas-ui/dist
 # the Photos plugin's interface (crates/rynas-photos-ui): its own wasm, in its own package
@@ -85,24 +95,57 @@ if [ "$DOCKER" = 1 ]; then
         "$IMAGE" packaging/build-deb.sh --inside
 fi
 
-# ---- inside Debian 13 ----
+# ---- package assembly (amd64 build or prebuilt armhf) ----
 # reproducible timestamps (cargo-deb honors SOURCE_DATE_EPOCH)
 export SOURCE_DATE_EPOCH=${SOURCE_DATE_EPOCH:-$(git -C "$ROOT" log -1 --format=%ct 2>/dev/null || date +%s)}
-# own target dir: binaries built against trixie's glibc never mix with host builds
-export CARGO_TARGET_DIR="$ROOT/target/deb-build"
-# NAS CPUs (Celeron J4125 and up) all have x86-64-v2; set here only, not globally
-export RUSTFLAGS="-C target-cpu=x86-64-v2 --remap-path-prefix=$ROOT=/build/rynas"
 
-cargo build --release --locked -p rynasd -p rynas-web -p rynas-photos -p rynas-surveillance
-# the file manager worker: a crate with its own lock file (crates/rynas-files-worker)
-cargo build --release --locked --manifest-path crates/rynas-files-worker/Cargo.toml
-# the backup worker: rustic_core and its backends, a crate with its own lock file
-# (crates/rynas-backup-worker, D-BACKUP; needs Rust 1.91)
-cargo build --release --locked --manifest-path crates/rynas-backup-worker/Cargo.toml
-# the release profile strips symbols; drop the compiler version notes too (lintian)
-for b in rynasd rynasctl rynas-btrbk-filter rynas-rsync-helper rynas-web rynas-files-worker rynas-backup-worker rynas-photosd rynas-surveillanced; do
-    objcopy --remove-section=.comment "$CARGO_TARGET_DIR/release/$b"
-done
+if [ "$ARMHF" = 1 ]; then
+    # Use the completed ARMv7 release build. Never invoke cargo build in this mode.
+    export CARGO_TARGET_DIR="${RYNAS_ARMHF_TARGET_DIR:-$ROOT/target/armv7-repro-20261228}"
+    TARGET_RELEASE="$CARGO_TARGET_DIR/$TARGET_TRIPLE/release"
+    [ -d "$TARGET_RELEASE" ] || { echo "ARMHF artifacts not found: $TARGET_RELEASE" >&2; exit 1; }
+    command -v readelf >/dev/null || { echo "readelf is required" >&2; exit 1; }
+    command -v dpkg-architecture >/dev/null || { echo "dpkg-dev is required" >&2; exit 1; }
+    [ "$(dpkg-architecture -a armhf -qDEB_HOST_ARCH)" = armhf ] || { echo "Cannot resolve Debian armhf architecture" >&2; exit 1; }
+
+    # $auto dependencies need the target architecture's shlibs/symbols metadata.
+    if ! dpkg --print-foreign-architectures | grep -qx armhf; then
+        echo "armhf is not registered. Run:" >&2
+        echo "su -c 'dpkg --add-architecture armhf && apt-get update && apt-get install -y libc6:armhf libgcc-s1:armhf libpam0g:armhf libssl3:armhf libzstd1:armhf libsqlite3-0:armhf'" >&2
+        exit 1
+    fi
+    for p in libc6 libgcc-s1 libpam0g libssl3 libzstd1 libsqlite3-0; do
+        status=$(dpkg-query -W -f='${db:Status-Status}' "$p:armhf" 2>/dev/null || true)
+        [ "$status" = installed ] || {
+            echo "Missing $p:armhf; run:" >&2
+            echo "su -c 'apt-get install -y libc6:armhf libgcc-s1:armhf libpam0g:armhf libssl3:armhf libzstd1:armhf libsqlite3-0:armhf'" >&2
+            exit 1
+        }
+    done
+    export DEB_HOST_ARCH=armhf
+    export DEB_HOST_GNU_TYPE=arm-linux-gnueabihf
+    export DEB_HOST_MULTIARCH=arm-linux-gnueabihf
+
+    echo "Validating prebuilt ARMHF executables in $TARGET_RELEASE"
+    for b in rynasd rynas-web rynasctl rynas-btrbk-filter rynas-rsync-helper rynas-files-worker rynas-backup-worker rynas-photosd rynas-surveillanced; do
+        f="$TARGET_RELEASE/$b"
+        [ -x "$f" ] || { echo "Missing executable: $f" >&2; exit 1; }
+        hdr=$(readelf -h "$f")
+        grep -q 'Machine:.*ARM' <<<"$hdr" || { echo "Wrong ELF machine: $f" >&2; exit 1; }
+        grep -q 'hard-float ABI' <<<"$hdr" || { echo "Not ARM hard-float EABI: $f" >&2; exit 1; }
+        echo "  PASS $b"
+    done
+else
+    # Native AMD64 path: keep the isolated Debian 13 build and CPU baseline.
+    export CARGO_TARGET_DIR="$ROOT/target/deb-build"
+    export RUSTFLAGS="-C target-cpu=x86-64-v2 --remap-path-prefix=$ROOT=/build/rynas"
+    cargo build --release --locked -p rynasd -p rynas-web -p rynas-photos -p rynas-surveillance
+    cargo build --release --locked --manifest-path crates/rynas-files-worker/Cargo.toml
+    cargo build --release --locked --manifest-path crates/rynas-backup-worker/Cargo.toml
+    for b in rynasd rynasctl rynas-btrbk-filter rynas-rsync-helper rynas-web rynas-files-worker rynas-backup-worker rynas-photosd rynas-surveillanced; do
+        objcopy --remove-section=.comment "$CARGO_TARGET_DIR/release/$b"
+    done
+fi
 
 if [ -d "$UI_DIST/.stage" ]; then
     echo "trunk is writing $UI_DIST right now (.stage exists): retry when it has finished" >&2
@@ -177,8 +220,8 @@ CHANGELOG_VERSION=$(sed -n 's/^version = "\(.*\)"$/\1/p' Cargo.toml | head -1)
     cat packaging/deb/changelog
 } > "$STAGE/changelog"
 # binaries are already stripped by the release profile
-mkdir -p "$ROOT/target/debian"
-cargo deb -p rynas-web --no-build --no-strip -o "$ROOT/target/debian/"
+mkdir -p "$DEB_OUT"
+cargo deb -p rynas-web "${CARGO_DEB_TARGET_ARGS[@]}" --no-build --no-strip -o "$DEB_OUT/"
 # the Photos plugin's manifest with the package version (GET /api/v1/plugins shows it)
 VERSION=$(sed -n 's/^version = "\(.*\)"$/\1/p' Cargo.toml | head -1)
 { cat packaging/photos/manifest.toml; echo "version = \"$VERSION\""; echo "ui = \"$PHOTOS_ENTRY\""; } > "$STAGE/photos-manifest.toml"
@@ -187,8 +230,9 @@ VERSION=$(sed -n 's/^version = "\(.*\)"$/\1/p' Cargo.toml | head -1)
 # dependency, so it is set in the built package's control file)
 plugin_deb() {
     local pkg=$1 deb deb_version fix
-    cargo deb -p "$pkg" --no-build --no-strip -o "$ROOT/target/debian/"
-    deb=$(ls -t "$ROOT"/target/debian/"$pkg"_*_amd64.deb | head -1)
+    cargo deb -p "$pkg" "${CARGO_DEB_TARGET_ARGS[@]}" --no-build --no-strip -o "$DEB_OUT/"
+    deb=$(find "$DEB_OUT" -maxdepth 1 -type f -name "${pkg}_*_${DEB_ARCH}.deb" -printf '%T@ %p\\n' | sort -nr | head -1 | cut -d' ' -f2-)
+    [ -n "$deb" ] && [ -f "$deb" ] || { echo "$pkg: expected ${DEB_ARCH} package was not produced" >&2; exit 1; }
     deb_version=$(dpkg-deb -f "$deb" Version)
     fix="$ROOT/target/deb-$pkg-fix"
     rm -rf "$fix"
@@ -200,4 +244,46 @@ plugin_deb() {
 }
 plugin_deb rynas-photos
 plugin_deb rynas-surveillance
-ls -l "$ROOT"/target/debian/*.deb
+
+if [ "$ARMHF" = 1 ]; then
+    validate_armhf_package() {
+        local deb=$1 package=$2 tmp arch
+        arch=$(dpkg-deb -f "$deb" Architecture)
+        [ "$arch" = armhf ] || { echo "$deb: Architecture=$arch, expected armhf" >&2; exit 1; }
+        tmp=$(mktemp -d)
+        dpkg-deb -x "$deb" "$tmp/root"
+        local binaries=()
+        case "$package" in
+            rynas) binaries=(rynasd rynas-web rynasctl rynas-btrbk-filter rynas-rsync-helper rynas-files-worker rynas-backup-worker) ;;
+            rynas-photos) binaries=(rynas-photosd) ;;
+            rynas-surveillance) binaries=(rynas-surveillanced) ;;
+            *) echo "Unknown package: $package" >&2; rm -rf "$tmp"; exit 1 ;;
+        esac
+        for b in "${binaries[@]}"; do
+            packaged="$tmp/root/usr/libexec/rynas/$b"
+            source="$TARGET_RELEASE/$b"
+            [ -f "$packaged" ] || { echo "$deb: missing $b" >&2; rm -rf "$tmp"; exit 1; }
+            cmp -s "$source" "$packaged" || {
+                echo "$deb: $b differs from the validated ARMHF build artifact" >&2
+                rm -rf "$tmp"; exit 1
+            }
+        done
+        while IFS= read -r -d '' f; do
+            if readelf -h "$f" >/dev/null 2>&1; then
+                hdr=$(readelf -h "$f")
+                grep -q 'Machine:.*ARM' <<<"$hdr" || { echo "$deb: non-ARM ELF: $f" >&2; rm -rf "$tmp"; exit 1; }
+                grep -q 'hard-float ABI' <<<"$hdr" || { echo "$deb: non-hard-float ELF: $f" >&2; rm -rf "$tmp"; exit 1; }
+            fi
+        done < <(find "$tmp/root" -type f -print0)
+        rm -rf "$tmp"
+        echo "PASS: $deb (armhf; embedded binaries byte-for-byte match ARM build)"
+    }
+
+    VERSION=$(sed -n 's/^version = "\(.*\)"$/\1/p' Cargo.toml | head -1)
+    validate_armhf_package "$DEB_OUT/rynas_${VERSION}-1_armhf.deb" rynas
+    validate_armhf_package "$DEB_OUT/rynas-photos_${VERSION}-1_armhf.deb" rynas-photos
+    validate_armhf_package "$DEB_OUT/rynas-surveillance_${VERSION}-1_armhf.deb" rynas-surveillance
+fi
+
+echo "===== PACKAGES ====="
+find "$DEB_OUT" -maxdepth 1 -type f -name '*.deb' -printf '%f %s bytes\\n' | sort
