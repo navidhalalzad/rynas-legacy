@@ -194,3 +194,31 @@ Still open:
 - Clean-room build from a fresh checkout with documented dependency cache.
 - Packaging, install, upgrade and rollback validation.
 
+## 2026-12-29 — Apply ARMv7 compatibility patches to isolated worker workspaces
+
+### Cause
+- The main workspace excludes `crates/rynas-files-worker` and
+  `crates/rynas-backup-worker`; each has its own Cargo workspace and lockfile.
+- Therefore the root `[patch.crates-io]` entries for `nix`, `socket2`,
+  and `filetime` do not apply when either worker is built with
+  `--manifest-path`.
+
+### Change
+- Added path patches in both worker manifests pointing to the existing
+  root `vendor/armv7-compat/{nix,socket2,filetime}` sources.
+- Updated both worker lockfiles to record these crates as path dependencies.
+- No changes were made to the root daemon build or to upstream.
+
+### Commits
+- Files worker manifest: `1bebfd1a54e4867e6e7a111e490b08263ab9b1cb`
+- Files worker lockfile: `6aaea0d000e6159a7c87ab598f115be6a6198c61`
+- Backup worker manifest: `36d68c7b329fd947a2d04c6cd5d57b272404d02d`
+- Backup worker lockfile: `3e83ffd28ce17db1d447dd59412fa2389efa541b`
+
+### Validation
+- Remote file read-back: PASS.
+- ARMv7 worker compilation: NOT RUN yet.
+- `quanta` appears in the Backup worker dependency graph; no compiler error
+  for it has been established from the diagnostic output alone. Do not patch
+  it unless the actual compiler output demonstrates an incompatibility.
+- Full Debian packaging and installation remain NOT RUN.
