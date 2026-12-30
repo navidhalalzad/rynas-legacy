@@ -1,7 +1,7 @@
 
 # Backup and Recovery Plan
 
-**Status:** Proposed
+**Status:** In Progress — system/boot backup integrity verified; independent restore rehearsal and user-data coverage remain open
 **Reference Platform:** WD My Cloud Gen1
 **Operating System:** Debian 13
 **Architecture:** ARMv7 / armhf
@@ -13,6 +13,10 @@ This document defines the backup, verification, and recovery strategy for Rynas 
 A verified recovery path must exist before any system optimization, package removal, or application deployment.
 
 ## 2. Backup Scope
+
+The current verified backup is a system/boot recovery set, not a complete disk or user-data backup. The data partition (`sda4`) was intentionally excluded. Preserve it until a separate user-data protection decision is made.
+
+The detailed historical result is recorded in [the reference NAS backup report](reference-nas-backup-report.md).
 
 The backup process must cover the following areas.
 
@@ -158,14 +162,18 @@ The backup phase is complete only when:
 
 ## 10. Current Status
 
-Disk inventory: Pending
-Backup destination: Pending
-System backup: Pending
-User data verification: Pending
-Checksum verification: Pending
-Recovery validation: Pending
+- Disk inventory: Initial report captured; a few clock, SMART and flash details remain.
+- Backup destination: Separate private SMB destination; public address and share name are withheld.
+- System backup: 29 files reported, including 9 compressed archives; approximately 378 MiB.
+- User-data coverage: Partition 4 intentionally excluded; this system backup does not cover user files.
+- Checksum verification: 29 of 29 SHA256 entries reported successful; compressed archives passed integrity tests.
+- Barebox/SPI and bootloader environment backup: Pending.
+- Independent restore validation: Pending.
+- Successful boot from a restored replacement/test target: Pending.
+
+See [the reference NAS backup report](reference-nas-backup-report.md) for scope and evidence limitations.
 
 ---
 
-**Status:** Proposed
+**Status:** In Progress
 **Modification Authorization:** Not Granted
