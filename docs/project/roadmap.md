@@ -572,7 +572,7 @@ The following information must be maintained throughout development:
 
 The authoritative project status is maintained in:
 
-`docs/progress/project-status.md`
+`docs/project/status.md`
 
 ## 7. Current Project Status
 
@@ -586,9 +586,9 @@ Operating System: Debian GNU/Linux 13 (trixie)
 
 Development Language: Rust
 
-Phase 1: inventory captured in docs/phase1/reference-system-inventory.md. Minor gaps are listed there.
+Phase 1: inventory evidence is captured in [the reference system report](../phase1/reference-system-inventory-report.md); a read-only follow-up checklist is available at [reference-system evidence checklist](../phase1/reference-system-evidence-checklist.md). Minor clock, SMART and flash details remain open.
 
-Phase 2: offline system/boot/configuration backup captured and SHA256/zstd verified. Partition 4 (data) and Barebox flash are explicitly excluded; restore rehearsal and second independent copy remain pending. See docs/backup/execution-report-2026-12.md.
+Phase 2: offline system/boot/configuration backup captured; 29/29 SHA256 checks and compressed archive integrity checks reported successful. Data partition 4 and Barebox/SPI flash are explicitly excluded; restore rehearsal and second independent copy remain pending. See [execution report](../backup/execution-report-2026-12.md) and [detailed backup report](../backup/reference-nas-backup-report.md).
 
 Next Objective:
 
