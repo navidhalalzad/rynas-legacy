@@ -122,6 +122,16 @@ Each change must include:
 
 ## Project Status
 
-The project is currently in the foundation and planning phase.
+As of 2026-12-30, the first ARMv7 implementation milestone has been demonstrated:
 
-No production modifications to the reference NAS are authorized until the initial system baseline and backup requirements have been completed and verified.
+- Rynas 0.9.111 was cross-compiled for ARMv7 hard-float on the Debian 13 x86_64 build host.
+- The core application and independent worker binaries were produced.
+- The main, Photos and Surveillance ARMHF Debian packages were assembled and inspected.
+- The packages were installed on the WD My Cloud Gen1 reference device.
+- The `rynasd` and `rynas-web` processes are running from the installed package, and authenticated dashboard access over HTTPS port 8443 was confirmed.
+
+This is a successful development build and initial deployment milestone. It is not a production release or proof that every feature, optional plugin, resource target or long-duration stability requirement has passed.
+
+The current project work is documentation and Git closeout, followed by feature-level, resource, recovery and stability validation. The reference NAS has been used for controlled development validation; destructive storage operations and production-readiness claims remain gated by the documented backup, safety and test requirements.
+
+The next hardware targets remain future work. ARMv5, ARM64 and legacy x86 are not considered supported by this ARMv7 result.
