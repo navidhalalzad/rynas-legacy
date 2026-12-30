@@ -127,7 +127,7 @@ No new repository has been created as part of this audit.
 ## 7. Remaining Work Before Portfolio Closeout
 
 ### Priority 0 — Public documentation hygiene
-- Complete review of the sanitized Rynas backup and inventory evidence in PR #5.
+- Sanitized Rynas backup and inventory evidence was merged in PR #5.
 - Do not merge the stale Rynas PR #1; it is superseded.
 - Keep internal IP addresses, disk serials, WWNs, filesystem UUIDs, MAC addresses, credentials and private backup paths out of public docs.
 - Preserve original raw evidence and manifests in private storage.
@@ -163,4 +163,4 @@ No new repository has been created as part of this audit.
 
 ## Final Recommendation
 
-Keep all three repositories. Do not delete or archive any of them. The firmware and hardware-validation repositories are valuable platform/evidence assets; Rynas Legacy remains the product repository. Complete PR #5 and this audit update, then use the remaining validation gates to decide when the separate unified product repository is ready to begin.
+Keep all three repositories. Do not delete or archive any of them. The firmware and hardware-validation repositories are valuable platform/evidence assets; Rynas Legacy remains the product repository. Complete this audit update, then use the remaining validation gates to decide when the separate unified product repository is ready to begin.
