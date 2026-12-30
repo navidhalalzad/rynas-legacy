@@ -97,18 +97,29 @@ Use the following evidence levels consistently:
 
 Do not promote a claim to a higher evidence level without the corresponding test artifact.
 
-## 7. Known Work Remaining
+## 7. Source Snapshot and Git Record
 
-### 7.1 Source and Git integrity
+The ARMv7 compatibility source changes have been committed and pushed to the development branch:
 
-- Reconcile the ARMv7 changes in the development VM with the GitHub branch.
-- Review all modified and untracked files before staging.
+- Branch: `legacy/armv7-foundation`
+- Commit: `65af8ad2`
+- Commit message: `fix(armv7): vendor compatible dependencies and normalize time APIs`
+- Remote synchronization: successful; the Linux worktree was clean after push.
+
+This commit contains the vendored `quanta 0.12.6` and `socket2 0.5.10` compatibility sources, Cargo manifest and lockfile updates, Files Worker `timespec` initialization changes, and the Photos `SYS_gettid` return conversion. The user confirms that the full ARMv7 build and NAS deployment had already succeeded with this source work staged in the development worktree. Exact installed-binary hashes and a formal build manifest remain to be captured; therefore the commit is the preserved source snapshot, not yet a cryptographically verified binary provenance record.
+
+## 8. Known Work Remaining
+
+### 8.1 Source and Git integrity
+
+- Record hashes and provenance for the binaries already installed on the NAS.
+- Keep future source changes and generated artifacts clearly separated in Git.
 - Preserve the exact Cargo manifests, lockfile, vendored sources and compatibility patches used for the successful build.
-- Confirm the remote branch contains the same source revision that produced the deployed binaries.
+- Confirm binary-to-source provenance when a build manifest and artifact hashes are captured.
 - Record the build commit SHA and artifact hashes.
 - Remove accidental local paths and private identifiers from public reports.
 
-### 7.2 Reproducible builds
+### 8.2 Reproducible builds
 
 - Rebuild from a clean worktree and a clean Cargo target directory.
 - Record the Rust toolchain, target triple, linker, sysroot, native libraries and build flags.
@@ -116,7 +127,7 @@ Do not promote a claim to a higher evidence level without the corresponding test
 - Verify that the expected target binaries are ARM EABI5 / ARM hard-float and do not depend on unavailable host libraries.
 - Verify the exact artifacts installed on the NAS correspond to the recorded build commit.
 
-### 7.3 Runtime validation
+### 8.3 Runtime validation
 
 - Record service unit files, users, permissions, environment and startup ordering.
 - Verify API health and representative authenticated API requests.
@@ -125,7 +136,7 @@ Do not promote a claim to a higher evidence level without the corresponding test
 - Validate storage inspection and other read-only operations before enabling write operations.
 - Test optional Photos and Surveillance components separately; successful compilation does not establish that they should be enabled on a 227 MiB system.
 
-### 7.4 Resource and stability validation
+### 8.4 Resource and stability validation
 
 - Capture idle and peak memory for each process.
 - Record CPU use, thread count, process count and startup time.
@@ -133,7 +144,7 @@ Do not promote a claim to a higher evidence level without the corresponding test
 - Run a controlled endurance test and record the duration and workload.
 - Compare results with the documented reference baseline.
 
-## 8. Safety Boundaries
+## 9. Safety Boundaries
 
 Until the corresponding tests are complete:
 
@@ -143,7 +154,7 @@ Until the corresponding tests are complete:
 - Do not publish private NAS addresses, credentials, host keys, disk serials or backup paths.
 - Keep independent backups before any operation that changes boot, storage, filesystem or network configuration.
 
-## 9. Current Conclusion
+## 10. Current Conclusion
 
 Rynas 0.9.111 has passed an important ARMv7 milestone: successful builds of the recorded application components and successful on-device startup of the daemon and web service, followed by an authenticated dashboard session.
 
