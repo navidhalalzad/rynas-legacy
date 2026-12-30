@@ -22,8 +22,8 @@ The NAS was connected to its normal network before time validation. The default 
 | Linux-visible RAM | 227 MiB |
 | Root | ext4 on /dev/md0, RAID1 |
 | Data mount | ext4 /dev/sda4 at /srv/data |
-| Network | eth0, 192.168.50.20/24 |
-| Gateway | 192.168.50.1 |
+| Network | eth0, private IPv4 address (redacted) |
+| Gateway | Private IPv4 address (redacted) |
 
 ## 3. Resource snapshot
 
@@ -67,7 +67,7 @@ Samba and SSH are required reference-platform functions and must not be disabled
 
 Initial direct-PC connection had no reachable gateway, so Chrony had no usable time sources. After connecting the NAS to its normal network:
 
-- Gateway 192.168.50.1 responded to ping with 0% packet loss.
+- The configured default gateway responded to ping with 0% packet loss.
 - Chrony selected hodor.bsdbg.net as its current source.
 - Chrony reported Stratum 2 and Leap status: Normal.
 - Four NTP sources were visible.
