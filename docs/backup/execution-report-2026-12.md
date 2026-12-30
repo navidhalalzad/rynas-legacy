@@ -7,8 +7,8 @@
 
 ## Backup destination and source protection
 
-- Backup destination: SMB share `//192.168.90.1/RynasBackup`
-- Mounted at: `/mnt/rynas-backup` in the SystemRescue environment.
+- Backup destination: a separate private SMB share (server address and share name omitted from this public report).
+- Mounted at a dedicated temporary mount point in the SystemRescue environment (local path omitted).
 - Source disk in the offline imaging environment: `/dev/sdb`.
 - Source write protection was verified with `blockdev --getro /dev/sdb` returning `1`.
 - The source disk was imaged offline; the original disk was not used as the backup destination.

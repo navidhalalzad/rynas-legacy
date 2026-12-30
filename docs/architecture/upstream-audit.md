@@ -1,7 +1,7 @@
 
 # Upstream Rynas Source Audit
 
-**Document Status:** Initial Audit  
+**Document Status:** Updated with ARMv7 build and deployment evidence  
 **Audit Version:** 0.1  
 **Audit Date:** 2026-12-27  
 **Upstream Repository:** https://github.com/rylos/rynas
@@ -195,13 +195,17 @@ The original upstream implementation must remain identifiable.
 
 All modifications must be traceable and reversible.
 
-## 12. Current Conclusion
+## 12. Updated Conclusion (2026-12-30)
 
-Rynas is a promising architectural foundation for Rynas Legacy.
+The initial feasibility-only conclusion is superseded by the recorded ARMv7 work.
 
-However, ARMv7 support and operation within the WD My Cloud Gen1 memory constraints have not been established.
+Rynas 0.9.111 has been successfully built for ARMv7 hard-float. The `rynasd` and `rynas-web` services have been started on the WD My Cloud Gen1 reference NAS, and an authenticated HTTPS dashboard session has been confirmed. Photos and Surveillance application builds have also been reported successful, but their runtime suitability on the reference device has not been established.
 
-Further source inspection and hardware validation are mandatory before implementation decisions are finalized.
+This demonstrates ARMv7 build compatibility for the tested components and an initial on-device deployment path. It does not establish full workspace compatibility, complete feature support, acceptable peak memory use, long-term stability, or production readiness.
+
+The remaining work is to reproduce the result from a clean Git revision, verify every installed binary against its build commit, validate workers and packaging, test representative API and UI functions, measure memory and CPU under controlled workloads, and complete security and recovery reviews.
+
+See [the ARMv7 validation report](../armv7/validation-report.md) for the evidence levels and limitations.
 
 ## 13. References
 

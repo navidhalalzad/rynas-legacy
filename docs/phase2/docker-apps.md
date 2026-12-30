@@ -1680,7 +1680,7 @@ https://forums.truenas.com/t/using-npm-for-reverse-proxying-should-i-move-truena
 
 ```json
 {"id": "custom-router", "kind": "custom", "label": "router",
- "upstream": {"scheme": "https", "host": "192.168.1.1", "port": 8443,
+ "upstream": {"scheme": "https", "host": "router.example.invalid", "port": 8443,
               "skip_verify": true, "host_header": "upstream"},
  "names": {"local": true, "domain": false, "nas": true},
  "ports": [8444], "main_port": false, "access": "lan"}

@@ -278,8 +278,36 @@ New features must not be added to the initial release without evaluating their i
 
 ## 10. Current Status
 
-Status: Draft
+Status: Active baseline — ARMv7 build, package assembly and initial on-device deployment demonstrated; feature, resource and stability acceptance remains in progress.
 
 Target release: Initial ARMv7 Edition
 
 Reference hardware: WD My Cloud Gen1
+
+### 10.1 Verified Implementation Snapshot (2026-12-30)
+
+- Rynas version: 0.9.111.
+- Target ABI: ARMv7 hard-float (`armhf`).
+- Installed core package: `rynas 0.9.111-1 armhf`.
+- Core daemon and web service: running on the reference NAS.
+- HTTPS management panel: authenticated dashboard access confirmed on port 8443.
+- Photos and Surveillance: ARMHF package builds succeeded; runtime suitability on the approximately 227 MiB reference device is not established.
+
+The build and deployment evidence is recorded in [the ARMv7 build and packaging report](../armv7/build-and-packaging.md) and [the on-device validation report](../armv7/validation-report.md).
+
+### 10.2 Acceptance Status
+
+The initial ARMv7 acceptance criteria are not all complete:
+
+- Build and package generation: demonstrated.
+- Installation and initial daemon/web startup: demonstrated.
+- Authentication and dashboard access: demonstrated.
+- Core NAS feature-by-feature validation: incomplete.
+- Destructive storage operation safety: gated; not accepted by this milestone.
+- Idle/peak resource measurements on the reference NAS: incomplete.
+- Minimum 72-hour stability test: not yet recorded as passed.
+- Recovery and rollback rehearsal: pending.
+
+Compilation or package availability does not imply that optional modules are enabled or supported at runtime on the low-memory reference device.
+
+The initial ARMv7 runtime profile continues to prioritize safe core management and read-only inspection. Optional or resource-intensive capabilities remain excluded from the accepted runtime profile until their resource, security and feature tests pass.
