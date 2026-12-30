@@ -81,6 +81,22 @@ cargo build --release --locked \
   -p rynas-surveillance
 ```
 
+The successful artifact inventory recorded the following release binaries:
+
+| Binary | Size (bytes) |
+|---|---:|
+| `rynasd` | 44,639,392 |
+| `rynas-web` | 5,644,352 |
+| `rynasctl` | 3,214,820 |
+| `rynas-btrbk-filter` | 789,860 |
+| `rynas-rsync-helper` | 396,440 |
+| `rynas-files-worker` | 7,023,984 |
+| `rynas-backup-worker` | 15,209,272 |
+| `rynas-photosd` | 18,437,224 |
+| `rynas-surveillanced` | 7,612,404 |
+
+The recorded binary inspection identified the outputs as ELF32 ARM EABI5 hard-float executables using the ARMHF dynamic loader `/lib/ld-linux-armhf.so.3`. These are build-artifact observations; the NAS-side package metadata independently confirms the installed package architecture as `armhf`.
+
 The main ARMv7 target output directory was:
 
 ```text
