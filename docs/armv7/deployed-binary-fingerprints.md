@@ -29,6 +29,20 @@ PIDs are transient process identifiers and are recorded only as observation cont
 /usr/libexec/rynas/rynas-web --listen auto --tls-listen [::]:8443 --ui-dir /usr/share/rynas/ui --rynasd-socket /run/rynas/rynasd.sock
 ```
 
+## Debian Package Ownership
+
+The NAS package database reports that both executable paths are owned by the same Debian package:
+
+| Package | Version | Architecture |
+|---|---|---|
+| `rynas` | `0.9.111-1` | `armhf` |
+
+This confirms that the running daemon and web executable are installed as part of the `rynas` ARMHF Debian package, rather than as untracked standalone files.
+
+## ELF Metadata Status
+
+The `readelf` utility was not installed on the NAS at the time of inspection. Therefore ELF class, machine, EABI and VFP calling-convention attributes have not yet been independently recorded from the installed executables. The Debian package architecture is `armhf`, but it is not a substitute for recording the ELF header and ARM attributes.
+
 ## What This Evidence Establishes
 
 - Both processes were running on the NAS when inspected.
