@@ -20,6 +20,7 @@ This documentation describes the ARMv7-first Rynas Legacy adaptation and its ref
 ## ARMv7 validation
 
 - [ARMv7 build and on-device validation report](armv7/validation-report.md)
+- [Deployed ARMv7 binary fingerprints](armv7/deployed-binary-fingerprints.md)
 
 ## Build and development
 
