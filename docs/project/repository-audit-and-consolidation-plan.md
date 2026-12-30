@@ -59,7 +59,7 @@ The upstream SSH correction remains under review at https://github.com/freberggu
 - Sanitized platform and backup evidence PR #5 was merged as commit `c44d9d719e81b0a37d8d44f18f75a97c4c58101c`.
 - The merged documentation records the successful Rynas 0.9.111 ARMv7 hard-float build, ARMHF package assembly and initial on-device deployment.
 - The deployed `rynasd` and `rynas-web` processes, package ownership and live executable fingerprints are recorded. The hashes identify the live bytes but do not by themselves prove full source-commit-to-binary provenance.
-- PR #7 is the current repository-audit update; its merge remains pending.
+- Repository-audit PR #7 was merged as commit `b361223012de2dc2e47de6c703722ec095c18999`.
 - Older Rynas PR #1 was closed as superseded. It contains outdated status plus private hardware/network identifiers in its historical branch commits; it must not be merged. Its useful evidence was reintroduced in sanitized form through merged PR #5.
 - Older Rynas PR #2 was closed as superseded by the current audit. Its earlier draft was based on an outdated commit.
 
@@ -163,4 +163,4 @@ No new repository has been created as part of this audit.
 
 ## Final Recommendation
 
-Keep all three repositories. Do not delete or archive any of them. The firmware and hardware-validation repositories are valuable platform/evidence assets; Rynas Legacy remains the product repository. Complete this audit update, then use the remaining validation gates to decide when the separate unified product repository is ready to begin.
+Keep all three repositories. Do not delete or archive any of them. The firmware and hardware-validation repositories are valuable platform/evidence assets; Rynas Legacy remains the product repository. The audit update is merged; use the remaining validation gates to decide when the separate unified product repository is ready to begin.
