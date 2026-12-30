@@ -10,6 +10,14 @@ Written in Rust. Built for power users, usable by anyone.
 > [!IMPORTANT]
 > **Rynas Legacy ARMv7 status:** Rynas 0.9.111 has been built for ARMv7 hard-float, and the `rynasd` + `rynas-web` management stack has been started on a WD My Cloud Gen1 with a successful authenticated dashboard session. This is a development validation milestone, not a production-ready release. See [project status](docs/project/status.md) and the [ARMv7 validation report](docs/armv7/validation-report.md).
 
+## ARMv7 engineering contribution
+
+**ARMv7 compatibility engineering, cross-build, packaging and reference-device deployment: Navid Halalzad.**
+
+Building on the Rynas platform, Navid carried out the ARMv7 hard-float enablement work documented in this repository: dependency and source compatibility changes, a successful Rynas 0.9.111 cross-build, ARMHF package assembly and inspection, and deployment of the core management stack to a WD My Cloud Gen1 running Debian 13. The `rynasd` and `rynas-web` services were started on the device, and authenticated HTTPS access to the dashboard was confirmed.
+
+This is a substantial platform-adaptation and hardware-validation contribution. It does **not** claim authorship or ownership of the original Rynas platform, its pre-existing architecture, or upstream features. Rynas remains the upstream project; see the [upstream Rynas repository](https://github.com/rylos/rynas). The exact changes, evidence levels and remaining validation work are documented in the [ARMv7 validation report](docs/armv7/validation-report.md).
+
 <p align="center">
   <a href="https://github.com/rylos/rynas/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/rylos/rynas?include_prereleases&label=release"></a>
   <a href="LICENSE"><img alt="License: AGPL-3.0" src="https://img.shields.io/badge/license-AGPL--3.0-blue"></a>
