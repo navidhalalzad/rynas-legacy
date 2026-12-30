@@ -303,7 +303,15 @@ impl End {
         match self {
             End::Local => {
                 let Ok(path) = std::ffi::CString::new(p.as_os_str().as_encoded_bytes()) else { return };
-                let times = [libc::timespec { tv_sec: 0, tv_nsec: libc::UTIME_OMIT }, libc::timespec { tv_sec: mtime as _, tv_nsec: 0 }];
+                let mut omit = libc::timespec::default();
+                omit.tv_sec = 0;
+                omit.tv_nsec = libc::UTIME_OMIT;
+
+                let mut modified = libc::timespec::default();
+                modified.tv_sec = mtime as _;
+                modified.tv_nsec = 0;
+
+                let times = [omit, modified];
                 // SAFETY: a C string and two timespecs
                 unsafe { libc::utimensat(libc::AT_FDCWD, path.as_ptr(), times.as_ptr(), libc::AT_SYMLINK_NOFOLLOW) };
             }

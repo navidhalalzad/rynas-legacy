@@ -18,6 +18,7 @@ rust-version = "1.91"
 nix = { path = "../../vendor/armv7-compat/nix" }
 socket2 = { path = "../../vendor/armv7-compat/socket2" }
 filetime = { path = "../../vendor/armv7-compat/filetime" }
+quanta = { path = "../../vendor/armv7-compat/quanta-0.12.6" }
 
 [[bin]]
 name = "rynas-backup-worker"

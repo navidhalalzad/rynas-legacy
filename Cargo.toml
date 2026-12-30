@@ -207,5 +207,6 @@ opt-level = 3
 # Keep these patches in the repository, not in Cargo registry cache.
 [patch.crates-io]
 socket2 = { path = "vendor/armv7-compat/socket2" }
+socket2_05 = { package = "socket2", path = "vendor/armv7-compat/socket2-0.5.10" }
 nix = { path = "vendor/armv7-compat/nix" }
 filetime = { path = "vendor/armv7-compat/filetime" }

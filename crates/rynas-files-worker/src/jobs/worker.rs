@@ -2808,7 +2808,15 @@ pub fn to_recycle(root: &RecycleRoot, rel: &Path, src: &Path) -> Result<(), Stri
     }
     // touch: the access time is when it went to the bin (the modification time stays)
     if let Ok(c) = CString::new(candidate.as_os_str().as_bytes()) {
-        let times = [libc::timespec { tv_sec: 0, tv_nsec: libc::UTIME_NOW }, libc::timespec { tv_sec: 0, tv_nsec: libc::UTIME_OMIT }];
+        let mut now = libc::timespec::default();
+        now.tv_sec = 0;
+        now.tv_nsec = libc::UTIME_NOW;
+
+        let mut omit = libc::timespec::default();
+        omit.tv_sec = 0;
+        omit.tv_nsec = libc::UTIME_OMIT;
+
+        let times = [now, omit];
         // SAFETY: a valid C string and two timespecs
         unsafe { libc::utimensat(libc::AT_FDCWD, c.as_ptr(), times.as_ptr(), libc::AT_SYMLINK_NOFOLLOW) };
         // what is in a folder keeps its old ctime, and the folder's own no longer tells once
@@ -3093,7 +3101,10 @@ fn names_tried(dir: &Path, name: &OsStr, tag: &str) -> impl Iterator<Item = Path
 }
 
 fn timespec(sec: i64, nsec: i64) -> libc::timespec {
-    libc::timespec { tv_sec: sec as _, tv_nsec: nsec as _ }
+    let mut value = libc::timespec::default();
+    value.tv_sec = sec as _;
+    value.tv_nsec = nsec as _;
+    value
 }
 
 fn set_file_times(file: &File, meta: &Metadata) {

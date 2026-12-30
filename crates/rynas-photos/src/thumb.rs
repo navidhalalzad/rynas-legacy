@@ -608,7 +608,7 @@ impl Drop for TempFile {
 
 fn tid() -> i64 {
     // SAFETY: a plain syscall
-    unsafe { libc::syscall(libc::SYS_gettid) }
+    unsafe { libc::syscall(libc::SYS_gettid).into() }
 }
 
 fn heif(f: &File, cache: &Path, job: &Input) -> Result<Src, Error> {
