@@ -8,6 +8,8 @@ This document defines the development phases, milestones, dependencies, delivera
 The roadmap establishes a controlled development process in which each phase must be completed and validated before the next dependent phase begins.
 
 ## 2. Current Evidence Snapshot (2026-12-30)
+> **Execution-order note:** The ARMv7 cross-build, package assembly and initial management-panel deployment were completed as a controlled development validation on the already provisioned Debian 13 reference device. This milestone does not mark the Debian baseline, recovery rehearsal or optimization phases complete, does not waive their acceptance gates, and does not authorize destructive storage operations or a production release.
+
 
 The ARMv7 work has advanced beyond initial feasibility assessment:
 
@@ -43,7 +45,7 @@ ARMv5 support will be considered only after the ARMv7 implementation has reached
 
 ### Phase 0 - Project Foundation
 
-Status: In Progress
+Status: Complete for the initial ARMv7 foundation; documentation closeout and maintenance continue.
 
 Objectives:
 
@@ -292,7 +294,7 @@ Acceptance Criteria:
 
 ### Phase 5 - Upstream Rynas Source Audit
 
-Status: Pending
+Status: Complete — upstream architecture and dependency audit documented; ARMv7 compatibility findings superseded by the successful build and deployment evidence.
 
 Objectives:
 
@@ -334,7 +336,7 @@ Acceptance Criteria:
 
 ### Phase 6 - Rynas ARMv7 Build and Integration
 
-Status: Pending
+Status: Build, ARMHF package assembly and initial on-device deployment demonstrated; feature-level and release validation remain open.
 
 Objectives:
 
@@ -574,7 +576,7 @@ The authoritative project status is maintained in:
 
 ## 7. Current Project Status
 
-Current Phase: Phase 3 - Debian Baseline and Resource Analysis (in progress; initial snapshot captured)
+Current Workstream: Documentation and Git closeout for the demonstrated Phase 6 ARMv7 build/package/deployment milestone. Phase 3 baseline measurements and Phase 2 recovery acceptance remain open; dependent production and destructive-operation gates are not waived.
 
 Current Target: WD My Cloud Gen1
 
