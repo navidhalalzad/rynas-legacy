@@ -106,26 +106,26 @@ The ARMv7 compatibility source changes have been committed and pushed to the dev
 - Commit message: `fix(armv7): vendor compatible dependencies and normalize time APIs`
 - Remote synchronization: successful; the Linux worktree was clean after push.
 
-This commit contains the vendored `quanta 0.12.6` and `socket2 0.5.10` compatibility sources, Cargo manifest and lockfile updates, Files Worker `timespec` initialization changes, and the Photos `SYS_gettid` return conversion. The user confirms that the full ARMv7 build and NAS deployment had already succeeded with this source work staged in the development worktree. Exact installed-binary hashes and a formal build manifest remain to be captured; therefore the commit is the preserved source snapshot, not yet a cryptographically verified binary provenance record.
+This commit contains the vendored `quanta 0.12.6` and `socket2 0.5.10` compatibility sources, Cargo manifest and lockfile updates, Files Worker `timespec` initialization changes, and the Photos `SYS_gettid` return conversion. The user confirms that the full ARMv7 build and NAS deployment had already succeeded with this source work staged in the development worktree. Live executable fingerprints have now been captured from the running NAS processes. See [Deployed ARMv7 Binary Fingerprint Manifest](deployed-binary-fingerprints.md). The fingerprints identify the running executable bytes, but a source-commit-to-binary mapping is still unverified.
 
 ## 8. Known Work Remaining
 
 ### 8.1 Source and Git integrity
 
-- Record hashes and provenance for the binaries already installed on the NAS.
+- Complete ELF/ABI and package-owner inspection for the already-running binaries.
 - Keep future source changes and generated artifacts clearly separated in Git.
 - Preserve the exact Cargo manifests, lockfile, vendored sources and compatibility patches used for the successful build.
-- Confirm binary-to-source provenance when a build manifest and artifact hashes are captured.
+- Complete binary-to-source provenance when original build outputs or a trusted build manifest are available.
 - Record the build commit SHA and artifact hashes.
 - Remove accidental local paths and private identifiers from public reports.
 
 ### 8.2 Reproducible builds
 
-- Rebuild from a clean worktree and a clean Cargo target directory.
+- Preserve the original successful build logs and environment metadata where available. A clean rebuild is a future reproducibility task for a release or regression investigation, not a prerequisite to re-prove the already successful deployment.
 - Record the Rust toolchain, target triple, linker, sysroot, native libraries and build flags.
 - Capture complete compiler output and exit codes.
 - Verify that the expected target binaries are ARM EABI5 / ARM hard-float and do not depend on unavailable host libraries.
-- Verify the exact artifacts installed on the NAS correspond to the recorded build commit.
+- Map the recorded live executable fingerprints to original build artifacts or a trusted build manifest when that evidence is available.
 
 ### 8.3 Runtime validation
 
