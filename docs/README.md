@@ -13,6 +13,7 @@ This documentation describes the ARMv7-first Rynas Legacy adaptation and its ref
 
 - [Architecture overview](architecture/overview.md)
 - [Upstream source audit](architecture/upstream-audit.md)
+- [ARMv7 compatibility patch inventory](architecture/armv7-compatibility-patches.md)
 - [Dependency compatibility matrix](architecture/dependency-matrix.md)
 - [Storage compatibility](architecture/storage-compatibility.md)
 
