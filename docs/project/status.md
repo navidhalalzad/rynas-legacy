@@ -2,7 +2,7 @@
 
 **Last updated:** 2026-12-30  
 **Current development branch:** `legacy/armv7-foundation`  
-**Current recorded branch commit:** `65af8ad28d1f90d032101de05b88c18dbabb7247` (pushed to `origin/legacy/armv7-foundation` on 2026-12-30)
+**Source implementation commit:** `65af8ad28d1f90d032101de05b88c18dbabb7247` (pushed to `origin/legacy/armv7-foundation` on 2026-12-30). Documentation closeout has since been merged separately.
 
 ## Current Milestone
 
@@ -17,18 +17,27 @@ See [ARMv7 Build and On-Device Validation Report](../armv7/validation-report.md)
 | Workstream | Status | Evidence / next action |
 |---|---|---|
 | Project vision and scope | Defined | Review against the now-demonstrated ARMv7 milestone |
-| Upstream source audit | Needs update | Replace feasibility-only conclusion with measured build/deployment evidence |
+| Upstream source audit | Updated | ARMv7 build/deployment evidence recorded; dependency/profile matrix remains to be finalized |
 | ARMv7 cross-build | Demonstrated | Reproduce from a clean Git commit |
 | rynasd runtime | Demonstrated on reference NAS | Add service, API, restart and resource tests |
 | rynas-web runtime | Demonstrated on reference NAS | Add API and page-level regression tests |
 | Authentication and dashboard | Initial success | Expand test coverage |
 | Photos and Surveillance builds | Reported successful | Runtime and memory suitability remain unverified |
 | Background workers | Not fully validated | Rebuild from clean target and verify each binary |
-| Debian packaging | Pending verification | Produce and inspect a reproducible ARMHF package |
+| Debian packaging | Initial build and package inspection demonstrated | Reproduce from a clean source commit before release |
 | Resource baseline | Incomplete | Capture process-level idle and peak measurements |
 | Security and destructive-operation review | Incomplete | Keep write operations gated |
 | Git synchronization | Compatibility patch set committed and pushed | Commit `65af8ad2`; confirm remaining local build artifacts and documentation changes separately |
-| Documentation | In progress | Reconcile all project and architecture documents |
+| Documentation | Core ARMv7 documentation merged; platform inventory and backup evidence in progress | Merge sanitized evidence and repository audit updates |
+
+## Reference Hardware and Backup Evidence
+
+- Hardware inventory report: [reference system inventory](../phase1/reference-system-inventory-report.md).
+- Read-only collection procedure: [reference-system evidence checklist](../phase1/reference-system-evidence-checklist.md).
+- System-recovery backup: [execution report](../backup/execution-report-2026-12.md) and [detailed backup report](../backup/reference-nas-backup-report.md).
+- The backup contained 29 files and 9 compressed archives (approximately 378 MiB); 29/29 SHA256 checks and compressed-archive integrity checks were reported successful.
+- The backup intentionally excluded data partition 4 and did not include Barebox/SPI flash. It is not a full-disk or user-data backup.
+- Independent restore/boot rehearsal and a second independent copy remain pending.
 
 ## Git Reconciliation
 
