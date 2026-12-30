@@ -1,5 +1,8 @@
 # Building rynas
 
+> **ARMv7 port note:** The general instructions below describe the upstream-style development and release build. The Rynas Legacy ARMv7 cross-build and the separate prebuilt ARMHF Debian packaging workflow are documented in [ARMv7 Build and Debian Packaging Record](armv7/build-and-packaging.md). Do not use the generic amd64 packaging path as a substitute for the ARMHF workflow.
+
+
 Requirements: Rust 1.93+ (edition 2024; the releases use the version in
 `.github/workflows/release.yml`), the `wasm32-unknown-unknown` target and
 [trunk](https://trunkrs.dev) 0.22 for the interface.
