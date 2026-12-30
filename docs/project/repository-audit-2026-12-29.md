@@ -78,6 +78,35 @@ The PR branch also contains hardware identifiers and internal backup-network det
 
 **Disposition:** Keep the PR in Draft until documentation is synchronized, sensitive identifiers are redacted, and the branch history is reviewed. Do not merge it into `main`; its intended base is `legacy/armv7-foundation`.
 
+## Updated Execution Order (2026-12-30)
+
+The maintainer has chosen to finish documentation and Git reconciliation in all three existing repositories before creating any new unified repository. No new repository should be created during this phase.
+
+Documentation pull requests now in preparation:
+
+- Rynas Legacy ARMv7 status and deployment documentation: https://github.com/navidhalalzad/rynas-legacy/pull/3
+- Debian Gen1 firmware architecture, status and security documentation: https://github.com/navidhalalzad/wdmycloud-gen1-debian/pull/2
+- Hardware validation update for the Rynas panel deployment: https://github.com/navidhalalzad/wdmycloud-gen1-debian13-hardware-validation/pull/1
+
+Existing work remains open:
+- Rynas PR #1 contains recovery and inventory documentation, but its branch includes internal network addresses in current file versions and requires sanitization. Its history also requires review before any merge.
+- Rynas PR #2 contains this repository audit and consolidation plan.
+- Firmware PR #1 contains the unique-credential remediation. It must pass a clean full build and fresh-image test before merge.
+- Upstream SSH PR #2 remains awaiting upstream review and fresh-image first-boot validation.
+
+## Documentation Completion Gate
+
+Do not create a new unified repository until:
+
+1. All three existing repositories have complete English README and documentation indexes.
+2. Project status, architecture, build, install, recovery, security and validation documents agree with the actual implementation.
+3. All completed and pending tests are distinguished explicitly.
+4. Every local source change is reconciled with Git and tied to a validated build revision.
+5. Existing pull requests are merged, superseded or explicitly retained with a documented reason.
+6. Public documentation and branch history have been reviewed for private addresses, serials, credentials, host keys and local paths.
+
+Only after this gate is met should the maintainer create a new repository and begin the unified project.
+
 ## Consolidation Architecture
 
 Keep the three repositories separate, with explicit ownership boundaries:
