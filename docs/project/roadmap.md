@@ -7,6 +7,19 @@ This document defines the development phases, milestones, dependencies, delivera
 
 The roadmap establishes a controlled development process in which each phase must be completed and validated before the next dependent phase begins.
 
+## 2. Current Evidence Snapshot (2026-12-30)
+
+The ARMv7 work has advanced beyond initial feasibility assessment:
+
+- Rynas 0.9.111 has been successfully built for ARMv7 hard-float.
+- `rynasd` and `rynas-web` have been started on the WD My Cloud Gen1 reference NAS.
+- An authenticated HTTPS login and dashboard load have been confirmed.
+- Photos and Surveillance application builds have been reported successful; their runtime suitability on the 227 MiB reference system remains unverified.
+
+These results are documented in [the ARMv7 validation report](../armv7/validation-report.md).
+
+The project is **not release-ready**. Git synchronization, reproducible clean builds, background-worker verification, ARMHF package validation, feature-level tests, resource measurements, security review and stability testing remain open.
+
 ## 2. Development Strategy
 
 Rynas Legacy will follow an ARMv7-first development strategy.
