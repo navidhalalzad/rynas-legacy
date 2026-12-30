@@ -8,6 +8,7 @@ This documentation describes the ARMv7-first Rynas Legacy adaptation and its ref
 - [Scope](project/scope.md)
 - [Roadmap](project/roadmap.md)
 - [Current project status](project/status.md)
+- [Repository audit and consolidation plan](project/repository-audit-and-consolidation-plan.md)
 
 ## Architecture
 
