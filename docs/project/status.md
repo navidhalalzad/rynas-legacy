@@ -28,7 +28,7 @@ See [ARMv7 Build and On-Device Validation Report](../armv7/validation-report.md)
 | Resource baseline | Incomplete | Capture process-level idle and peak measurements |
 | Security and destructive-operation review | Incomplete | Keep write operations gated |
 | Git synchronization | Compatibility patch set committed and pushed | Commit `65af8ad2`; confirm remaining local build artifacts and documentation changes separately |
-| Documentation | Core ARMv7 documentation merged; platform inventory and backup evidence in progress | Merge sanitized evidence and repository audit updates |
+| Documentation | ARMv7 deployment, sanitized inventory/backup evidence and repository audit merged | Continue with runtime, reproducibility and release validation |
 
 ## Reference Hardware and Backup Evidence
 
