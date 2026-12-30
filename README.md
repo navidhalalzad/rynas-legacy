@@ -7,6 +7,9 @@ Flexible RAID, shares, snapshots, backups, Docker apps and HTTPS from one web in
 Written in Rust. Built for power users, usable by anyone.
 </p>
 
+> [!IMPORTANT]
+> **Rynas Legacy ARMv7 status:** Rynas 0.9.111 has been built for ARMv7 hard-float, and the `rynasd` + `rynas-web` management stack has been started on a WD My Cloud Gen1 with a successful authenticated dashboard session. This is a development validation milestone, not a production-ready release. See [project status](docs/project/status.md) and the [ARMv7 validation report](docs/armv7/validation-report.md).
+
 <p align="center">
   <a href="https://github.com/rylos/rynas/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/rylos/rynas?include_prereleases&label=release"></a>
   <a href="LICENSE"><img alt="License: AGPL-3.0" src="https://img.shields.io/badge/license-AGPL--3.0-blue"></a>
