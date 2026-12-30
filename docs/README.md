@@ -17,6 +17,14 @@ This documentation describes the ARMv7-first Rynas Legacy adaptation and its ref
 - [Dependency compatibility matrix](architecture/dependency-matrix.md)
 - [Storage compatibility](architecture/storage-compatibility.md)
 
+## Reference platform and recovery evidence
+
+- [Hardware and memory profiles](architecture/hardware-memory-profiles.md)
+- [Reference-system inventory report](phase1/reference-system-inventory-report.md)
+- [Read-only reference-system evidence checklist](phase1/reference-system-evidence-checklist.md)
+- [System-recovery backup report](backup/reference-nas-backup-report.md)
+- [Backup and recovery plan](backup/backup-and-recovery-plan.md)
+
 ## ARMv7 validation
 
 - [ARMv7 build and Debian packaging record](armv7/build-and-packaging.md)
