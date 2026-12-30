@@ -18,6 +18,16 @@ This is a meaningful milestone: ARMv7 support is no longer only a feasibility hy
 
 It does **not** establish complete product readiness, full feature compatibility, long-duration stability, production security, or acceptable resource usage under peak load. Those require separate, reproducible tests.
 
+## 1.1 Engineering Contribution and Attribution
+
+**ARMv7 compatibility engineering and reference-device deployment: Navid Halalzad.**
+
+The ARMv7 enablement work recorded in this report was carried out by **Navid Halalzad** on top of the existing Rynas codebase. The contribution includes the ARMv7 hard-float compatibility investigation, targeted dependency and application-source adaptations, the successful cross-build of Rynas 0.9.111, ARMHF package assembly and inspection, and deployment of the core management stack to the WD My Cloud Gen1 reference device. The device subsequently ran `rynasd` and `rynas-web`, and an authenticated HTTPS dashboard session was confirmed.
+
+The committed compatibility work includes the vendored `quanta 0.12.6` and `socket2 0.5.10` sources, Cargo manifest and lockfile updates, Files Worker `timespec` initialization adjustments, and the Photos `SYS_gettid` return conversion. The source change set is recorded in commit [`65af8ad2`](https://github.com/navidhalalzad/rynas-legacy/commit/65af8ad28d1f90d032101de05b88c18dbabb7247) on `legacy/armv7-foundation`.
+
+This attribution recognizes the engineering and validation work performed for this ARMv7 target. It does **not** claim that Navid Halalzad created the original Rynas project, owns its pre-existing source code, or authored upstream features. The original Rynas project and its upstream maintainers retain their respective authorship and rights; this repository documents a downstream compatibility and hardware-enablement effort. No claim of being the first person worldwide to run Rynas on ARMv7 is made by this report.
+
 ## 2. Reference Platform
 
 | Property | Recorded value |
