@@ -1,13 +1,16 @@
 
 # Rynas Legacy - Architecture Overview
 
-**Document Status:** Proposed  
+**Document Status:** Partially validated on ARMv7 reference hardware  
 **Architecture Version:** 0.1  
 **Reference Platform:** WD My Cloud Gen1  
 **Initial Target:** ARMv7 / Debian armhf  
 **Upstream Project:** https://github.com/rylos/rynas
 
 ## 1. Purpose
+
+> **Implementation status (2026-12-30):** The Rynas 0.9.111 `rynasd` and `rynas-web` components have been built for ARMv7 hard-float and started on the WD My Cloud Gen1 reference NAS. An authenticated HTTPS dashboard session has been confirmed. This validates the initial process and web-access path only; the full feature set, optional applications, workers, resource envelope and release readiness remain under test. See [the ARMv7 validation report](../armv7/validation-report.md).
+
 
 This document describes the proposed architecture of Rynas Legacy.
 
