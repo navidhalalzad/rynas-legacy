@@ -18,12 +18,12 @@
 | OS | Debian GNU/Linux 13.8 (trixie) |
 | Kernel | 6.18.66-wdmycloud |
 | Network interface | eth0, driver fsl-ls1024a-pfe |
-| Management address | 192.168.50.20/24 |
-| Default gateway | 192.168.50.1 |
+| Management address | Private IPv4 address (redacted) |
+| Default gateway | Private IPv4 address (redacted) |
 
 ## Storage layout
 
-Internal disk: **WDC WD20EFRX-68EUZN0**, serial **WD-WCC4MEENNHEJ**, approximately 2 TB.
+Internal disk: **WDC WD20EFRX-68EUZN0**, approximately 2 TB. The device serial number is intentionally omitted from this public inventory.
 
 | Partition | Approx. size | Current role |
 |---|---:|---|
